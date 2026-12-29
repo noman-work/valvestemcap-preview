@@ -1,6 +1,6 @@
 # Plan for the WordPress and WooCommerce theme
 
-Not built yet. Page addresses already match the live site, so nothing needs a redirect. The only new addresses are the 2 sample blog posts.
+Not built yet. Page addresses already match the live site, so nothing needs a redirect. New addresses: `/sale/` and the 2 sample blog posts.
 
 | Preview | WooCommerce |
 |---|---|
@@ -10,6 +10,8 @@ Not built yet. Page addresses already match the live site, so nothing needs a re
 | `VS.card()` in `src/js/core.js` | `woocommerce/content-product.php` |
 | `product()` | `woocommerce/single-product/*` |
 | `src/js/cart.js` | WooCommerce cart, checkout and wishlist templates (style only) |
+| `src/js/account.js` | `woocommerce/myaccount/*` (same endpoints) |
+| `VS.partner()` in `src/js/core.js` | Matching-set offer on the product page and in the cart. Must use the bundle plugin's discount |
 | `src/js/bundle.js` | The bundle plugin already on the site. Keep its rules, restyle it |
 | `src/css/site.css` | Theme stylesheet |
 
@@ -18,13 +20,14 @@ Not built yet. Page addresses already match the live site, so nothing needs a re
 - **Finish**: a new attribute (`pa_finish`). The rules that worked it out from the names are in `tools/build_data.py`.
 - **Color**: exists on some products. Fill in the rest.
 - **Specs**: text per finish is in `src/data/info.json`. Store once per finish, not on 974 products.
+- **Best sellers**: sort by WooCommerce `total_sales`, not a fixed list.
 - **Your make**: save in a cookie so the server can sort by it.
 
 ## Order of work
 1. Fix the product data (see the owner's question list).
 2. Theme shell, tokens, header, footer.
 3. Shop, category, make and product templates.
-4. Home page and cap control.
+4. Home page with the make and part picker.
 5. Cart, checkout, account, bundles. Test real payments in test mode.
 6. Policies after the owner confirms them.
 

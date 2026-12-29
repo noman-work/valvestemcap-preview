@@ -34,7 +34,7 @@
     if (kid) $$('[data-f]', panel).forEach(function (i) { if (i.dataset.f + '|' + i.value === kid) i.focus({ preventScroll: true }); });
   }
   function draw(noFacets) {
-    var mk = A.st().make, l = base.filter(function (p) { return match(p); }), s = { low: function (a, b) { return a.p - b.p; }, high: function (a, b) { return b.p - a.p; }, az: function (a, b) { return a.t.localeCompare(b.t); }, 'new': function (a, b) { return b.id - a.id; } }[sort] || function (a, b) { return (b.m.indexOf(mk) > -1) - (a.m.indexOf(mk) > -1) || b.id - a.id; };
+    var mk = A.st().make, l = base.filter(function (p) { return match(p); }), s = { low: function (a, b) { return a.p - b.p; }, high: function (a, b) { return b.p - a.p; }, az: function (a, b) { return a.t.localeCompare(b.t); }, 'new': function (a, b) { return b.id - a.id; } }[sort] || function (a, b) { return (b.m.indexOf(mk) > -1) - (a.m.indexOf(mk) > -1) || (a.pop || 99) - (b.pop || 99) || b.id - a.id; };
     l.sort(s); if (!noFacets) facets();
     $('[data-count]').textContent = l.length + (l.length === 1 ? ' product' : ' products');
     $('[data-cards]').innerHTML = l.slice(0, shown).map(function (p) { return VS.card(p); }).join('');
@@ -43,6 +43,7 @@
     $('[data-more]').innerHTML = !l.length ? '<div class="empty"><p>No products match. Remove a filter, or tell us what you are looking for.</p><p>' + (ch.length ? '<button type="button" class="btn" data-clear>Clear filters</button> ' : '<a class="btn" href="' + VS.url('shop') + '">Shop all parts</a> ') + '<a class="btn ghost" href="' + VS.url('contact-us') + '">Contact us</a></p></div>' : l.length > shown ? '<p>Showing ' + shown + ' of ' + l.length + '</p><button type="button" class="btn ghost" data-more-btn>Show ' + Math.min(PAGE, l.length - shown) + ' more</button>' : '';
     var fc = $('[data-filter-close]'); if (fc) fc.textContent = 'Show ' + l.length + (l.length === 1 ? ' product' : ' products');
     $$('[data-type]').forEach(function (a) { a.toggleAttribute('aria-current', F.type.length === 1 && F.type[0] === a.dataset.type); });
+    $$('[data-fin]').forEach(function (a) { a.toggleAttribute('aria-current', F.finish.length === 1 && F.finish[0] === a.dataset.fin); });
     $$('[data-wish]').forEach(function (e) { e.setAttribute('aria-pressed', A.st().wish.indexOf(+e.dataset.wish) > -1); });
     var n = new URLSearchParams(); if (qs.get('s')) n.set('s', qs.get('s')); Object.keys(F).forEach(function (k) { if (F[k].length) n.set(k, F[k].join(',')); }); if (sort) n.set('sort', sort);
     try { history.replaceState(null, '', location.pathname + (String(n) ? '?' + n : '')); } catch (e) {}
@@ -57,7 +58,8 @@
     if (t.closest('[data-clear]')) { Object.keys(F).forEach(function (k) { F[k] = []; }); shown = PAGE; draw(); }
     if (t.closest('[data-more-btn]')) { var was = shown; shown += PAGE; draw(true); var el = $$('.card h3 a')[was]; if (el) el.focus({ preventScroll: true }); }
     var ty = t.closest('[data-type]'); if (ty) { e.preventDefault(); var v = ty.dataset.type; F.type = F.type.length === 1 && F.type[0] === v ? [] : [v]; shown = PAGE; draw(); }
+    var fi = t.closest('[data-fin]'); if (fi) { e.preventDefault(); var w = fi.dataset.fin; F.finish = F.finish.length === 1 && F.finish[0] === w ? [] : [w]; shown = PAGE; draw(); }
     if (t.closest('[data-filter-open]')) toggle(true); if (t.closest('[data-filter-close]')) toggle(false);
   });
-  var last; A.on(function (st) { if (last !== st.make) { last = st.make; $('[data-sort]').options[0].text = st.make ? 'Your make first' : 'Newest'; draw(); } });
+  var last; A.on(function (st) { if (last !== st.make) { last = st.make; $('[data-sort]').options[0].text = st.make ? 'Your make first' : 'Best selling'; draw(); } });
 })();

@@ -4,8 +4,9 @@ from PIL import Image
 P={p['id']:p for p in json.load(open('src/data/products.json'))}
 R=lambda i:glob.glob(f'research/raw/img/{i}.*')[0]
 W='research/raw/site/'
-J={'valve':(W+'123.jpg',None),'plates':(W+'licensceplate.jpg',None),'emblem':(R(P[8488]['img'][1]),(0,0,1,.66)),'visor':(R(P[3836]['img'][0]),(0,0,1,.60)),'vent':(R(P[12265]['img'][2]),(0,.1,1,.93)),
-'ashtray':(R(P[18843]['img'][1]),None),'hanger':(R(P[17974]['img'][0]),None),'belt':(W+'01-2.jpg',(0,0,1,.63)),'keys':(R(P[19869]['img'][2]),None),'bolts':(W+'5_750x800_crop_center-1.webp',None)}
+O=lambda n:glob.glob(f'research/raw/orig/{n}.*')[0]
+J={'valve':(W+'123.jpg',None),'plates':(O('frame2'),None),'emblem':(O('emblem'),(0,0,1,.66)),'visor':(O('clip2'),(.0,.0,1,1)),'vent':(O('vent'),(0,.02,1,.93)),'vent-parts':(O('vent2'),None),
+'ashtray':(O('ashtray2'),None),'hanger':(O('hanger'),None),'belt':(O('belt'),(0,0,1,.63)),'keys':(O('keys2'),(0,.12,1,.86)),'keys-side':(O('keys3'),(0,.05,1,.8)),'bolts':(W+'5_750x800_crop_center-1.webp',None),'bolts-close':(O('bolts2'),(0,.16,1,.84)),'carbon':(O('frame3'),None)}
 for k,(f,c) in J.items():
     i=Image.open(f).convert('RGB')
     if c: w,h=i.size; i=i.crop((int(c[0]*w),int(c[1]*h),int(c[2]*w),int(c[3]*h)))

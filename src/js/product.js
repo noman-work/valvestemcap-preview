@@ -8,14 +8,23 @@
   function done() { return sel.every(Boolean); }
   function upd(swap) {
     var l = found(), n = $('[data-opt-name]'), ci = (p.a || []).findIndex(function (a) { return a.n === 'Color'; }); if (n) n.textContent = sel[ci] || '';
-    if (l.length) { var lo = Math.min.apply(0, l.map(function (v) { return v[1]; })), hi = Math.max.apply(0, l.map(function (v) { return v[1]; })); $('[data-price]').innerHTML = VS.priceHtml({ p: lo, hi: hi, r: lo === hi ? l[0][2] : lo }); if (swap && p.c !== 'bundles') photo(l[0][3], l[0][4]); }
-    $('[data-err]').textContent = '';
+    if (l.length) { var lo = Math.min.apply(0, l.map(function (v) { return v[1]; })), hi = Math.max.apply(0, l.map(function (v) { return v[1]; })); var h = VS.priceHtml({ p: lo, hi: hi, r: lo === hi ? l[0][2] : lo }); $$('[data-price]').forEach(function (e) { e.innerHTML = h; }); var sv = $('[data-saving]'), d = lo === hi ? l[0][2] - lo : 0; if (sv) sv.textContent = d > 0 ? 'You save ' + VS.money(d) : ''; if (swap && p.c !== 'bundles') photo(l[0][3], l[0][4]); }
+    $('[data-err]').textContent = ''; set();
+  }
+  function cur() { return A.item(p, p.a ? found()[0] : null); }
+  /* set offer under the button */
+  function set() {
+    var b = $('[data-set]'); if (!b) return; var o = A.offer(cur()); if (!o) { b.hidden = true; return; }
+    b.innerHTML = '<h2>' + (o.same ? 'Buy 2 and pay ' + o.off + '% less' : 'Add the matching ' + VS.CATS[o.p.c].one.toLowerCase() + ', save ' + o.off + '%') + '</h2><div class="set-row">' + o.items.map(function (i) { return '<span class="line-pic k-' + i.k + '"><img src="' + VS.img(i.img) + '" alt="" width="84" height="84"></span>'; }).join('<span class="plus" aria-hidden="true">+</span>') + '<p>' + (o.same ? 'Both items' : VS.esc(o.p.t)) + '<br><strong>' + VS.money(o.now) + '</strong> <s>' + VS.money(o.full) + '</s> for both</p></div><button type="button" class="btn dark" data-set-add>Add both to cart</button>';
   }
   f.addEventListener('change', function (e) { var t = e.target; if (t.name && /^o\d/.test(t.name)) { sel[+t.name.slice(1)] = t.value; upd(true); } if (t.dataset.opt) { sel[+t.dataset.opt] = t.value; upd(true); } });
   /* quantity and style start on the first choice; people choose the color and make */
   (p.a || []).forEach(function (a, i) { if (a.n === 'Quantity' || a.n === 'Style' && p.c === 'hangers') { sel[i] = a.o[0]; $$('[name="o' + i + '"]')[0].checked = true; } });
   A.on(function (st) { (p.a || []).forEach(function (a, i) { if (a.n === 'Make' && !sel[i] && st.make) { var n = A.makeBy[st.make].n; if (a.o.indexOf(n) > -1) { sel[i] = n; $('[data-opt="' + i + '"]').value = n; } } }); });
-  if (p.a) upd(false);
+  if (p.a) upd(false); else set();
+  document.addEventListener('click', function (e) { if (!e.target.closest('[data-set-add]')) return; if (p.a && !done()) { f.requestSubmit(); f.scrollIntoView({ block: 'center' }); return; } var o = A.offer(cur()); A.add(o.items, 1, o.off, o.name); });
+  /* phone: keep the buy button in reach once the main one is off screen */
+  var bar = $('[data-buybar]'), mainBtn = $('.grow', f); if (bar && window.IntersectionObserver) { new IntersectionObserver(function (es) { var r = es[0]; bar.classList.toggle('show', !r.isIntersecting); }).observe(mainBtn); $('button', bar).addEventListener('click', function () { f.requestSubmit(); if (p.a && !done()) f.scrollIntoView({ block: 'center' }); }); }
   var q = f.elements.qty; $$('[data-q]', f).forEach(function (b) { b.addEventListener('click', function () { q.value = Math.max(1, Math.min(99, (+q.value || 1) + +b.dataset.q)); }); });
   f.noValidate = true;
   f.addEventListener('submit', function (e) { e.preventDefault(); if (p.a && !done()) { var miss = p.a[sel.indexOf('')].n.toLowerCase(); $('[data-err]').textContent = 'Choose a ' + miss + ' first.'; var i = sel.indexOf(''), el = $('[data-opt="' + i + '"],[name="o' + i + '"]', f); el.focus(); return; } A.add([A.item(p, p.a ? found()[0] : null)], Math.max(1, Math.min(99, parseInt(q.value, 10) || 1))); });

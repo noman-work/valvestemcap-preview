@@ -1,20 +1,20 @@
 /* Shared by the page builder (Node) and the browser: labels, prices, links and the product card. */
 var VS = (function () {
   var CATS = {
-    caps: { s: 'tire-valve-caps', n: 'Tire valve caps', one: 'Valve caps' },
-    keys: { s: 'keychains', n: 'Keychains', one: 'Keychain' },
-    frames: { s: 'license-plate-frames', n: 'License plate frames', one: 'Plate frame' },
-    bolts: { s: 'license-plate-bolts', n: 'License plate bolts', one: 'Plate bolts' },
-    clips: { s: 'sunglasses-clip-holder', n: 'Sunglasses clip holders', one: 'Sunglasses holder' },
-    ashtrays: { s: 'led-ashtray', n: 'LED ashtrays', one: 'LED ashtray' },
-    hangers: { s: 'headrest-hanger', n: 'Headrest hangers', one: 'Headrest hanger' },
-    fresh: { s: 'car-air-freshener', n: 'Car air fresheners', one: 'Air freshener' },
-    badges: { s: 'badges', n: 'Badges', one: 'Badges' },
-    belt: { s: 'seat-belt-pad', n: 'Seat belt pads', one: 'Seat belt pads' },
-    stickers: { s: 'stickers', n: 'Stickers', one: 'Stickers' },
-    bundles: { s: 'bundles', n: 'Bundles', one: 'Bundle' }
+    caps: { s: 'tire-valve-caps', n: 'Tire valve caps', nav: 'Valve caps', one: 'Valve caps' },
+    keys: { s: 'keychains', n: 'Keychains', one: 'Keychain', nav: 'Keychains' },
+    frames: { s: 'license-plate-frames', n: 'License plate frames', nav: 'Plate frames', one: 'Plate frame' },
+    bolts: { s: 'license-plate-bolts', n: 'License plate bolts', nav: 'Plate bolts', one: 'Plate bolts' },
+    clips: { s: 'sunglasses-clip-holder', n: 'Sunglasses clip holders', nav: 'Sunglasses holders', one: 'Sunglasses holder' },
+    ashtrays: { s: 'led-ashtray', n: 'LED ashtrays', nav: 'Ashtrays', one: 'LED ashtray' },
+    hangers: { s: 'headrest-hanger', n: 'Headrest hangers', nav: 'Headrest hangers', one: 'Headrest hanger' },
+    fresh: { s: 'car-air-freshener', n: 'Car air fresheners', nav: 'Air fresheners', one: 'Air freshener' },
+    badges: { s: 'badges', n: 'Badges', nav: 'Badges', one: 'Badges' },
+    belt: { s: 'seat-belt-pad', n: 'Seat belt pads', nav: 'Seat belt pads', one: 'Seat belt pads' },
+    stickers: { s: 'stickers', n: 'Stickers', nav: 'Stickers', one: 'Stickers' },
+    bundles: { s: 'bundles', n: 'Bundles', nav: 'Bundles', one: 'Bundle' }
   };
-  var RANGE = ['caps', 'frames', 'keys', 'fresh', 'clips', 'bolts', 'ashtrays', 'hangers'];
+  var RANGE = ['caps', 'keys', 'frames', 'bolts', 'clips', 'fresh', 'ashtrays', 'hangers'];
   var FIN = {
     'black-badge': 'Black with badge', 'black-engraved': 'Black, engraved', ringed: 'Ringed, engraved', silver: 'Silver metal', chrome: 'Chrome', 'neo-chrome': 'Neo chrome', 'grey-metal': 'Grey metal', skull: 'Skull shape',
     carbon: 'Carbon fiber and leather', 'carbon-metal': 'Carbon, metal and leather', braided: 'Braided leather', 'chrome-leather': 'Chrome and leather', metal: 'All metal', cover: 'Key and card covers',
@@ -31,7 +31,7 @@ var VS = (function () {
   function url(p, q) { return root + (p ? p + '/' : '') + 'index.html' + (q || ''); }
   function img(id, big) { return root + 'assets/img/' + (big ? 'p' : 't') + '/' + id + '.webp'; }
   function priceHtml(p) {
-    if (p.hi > p.p) return '<span class="now">' + money(p.p) + ' to ' + money(p.hi) + '</span>';
+    if (p.hi > p.p) return '<span class="now">From ' + money(p.p) + '</span>' + (p.r > p.p ? ' <s><span class="vh">Old price </span>' + money(p.r) + '</s>' : '');
     if (p.r > p.p) return '<span class="now">' + money(p.p) + '</span> <s><span class="vh">Old price </span>' + money(p.r) + '</s>';
     return '<span class="now">' + money(p.p) + '</span>';
   }
@@ -44,6 +44,7 @@ var VS = (function () {
     p.v.forEach(function (v) { if (!seen[v[0][ai]]) { seen[v[0][ai]] = 1; out.push({ n: v[0][ai], i: v[3], k: v[4] }); } });
     return out;
   }
+  function flag(p) { return p.r > p.p ? '<span class="flag save">Save ' + money(p.r - p.p) + '</span>' : p.pop && p.pop <= 20 ? '<span class="flag">Best seller</span>' : ''; }
   function card(p, opt) {
     opt = opt || {};
     var cols = variantColors(p), href = url('product/' + p.s);
@@ -51,22 +52,30 @@ var VS = (function () {
       return '<button type="button" class="sw" style="--c:' + swatchBg(c.n) + '" data-img="' + c.i + '" data-k="' + c.k + '" aria-label="Show ' + esc(c.n) + '" title="' + esc(c.n) + '"></button>';
     }).join('') + '</div>' : '';
     return '<li class="card" data-id="' + p.id + '">' +
-      '<a class="tile k-' + p.k + '" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + img(p.i) + '" alt="" width="360" height="360" loading="lazy"></a>' +
+      '<a class="tile k-' + p.k + '" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + img(p.i) + '" alt="" width="360" height="360" loading="lazy"></a>' + flag(p) +
       '<button type="button" class="wish" data-wish="' + p.id + '" aria-pressed="false" aria-label="Save ' + esc(p.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20z"/></svg></button>' +
       '<h3><a href="' + href + '">' + esc(p.t) + '</a></h3>' + sw +
       '<div class="card-foot"><p class="price">' + priceHtml(p) + '</p>' +
-      (p.v && p.v.length ? '<a class="btn small ghost" href="' + href + '" aria-label="Choose options for ' + esc(p.t) + '">Options</a>' : '<button type="button" class="btn small ghost" data-add="' + p.id + '" aria-label="Add ' + esc(p.t) + ' to cart">Add</button>') +
+      (p.v && p.v.length ? '<a class="btn small dark" href="' + href + '" aria-label="Choose options for ' + esc(p.t) + '">Choose options</a>' : '<button type="button" class="btn small dark" data-add="' + p.id + '" aria-label="Add ' + esc(p.t) + ' to cart">Add to cart</button>') +
       '</div></li>';
   }
   function pick(list, make, cat) {
     var best = null, score = 99;
     list.forEach(function (p) {
       if (p.c !== cat || (make && p.m.indexOf(make) < 0)) return;
-      var s = PREF.indexOf(p.f); s = s < 0 ? 50 : s; if (p.k === 'x') s += 40; if (!p.exact) s += .5;
+      var s = PREF.indexOf(p.f); s = s < 0 ? 50 : s; if (p.k === 'x') s += 40; if (!p.exact) s += .5; if (p.pop) s = -40 + p.pop;
       if (s < score) { score = s; best = p; }
     });
     return best;
   }
-  return { CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, variantColors: variantColors, card: card, pick: pick, setRoot: function (r) { root = r; } };
+  /* the best set for one item: same rules as the shop's bundle builder */
+  var PAIR = { caps: [['frames', 15], ['keys', 10]], keys: [['frames', 15], ['caps', 10]], frames: [['caps', 15]], bolts: [['frames', 15]] };
+  function partner(list, p) {
+    if (p.c === 'clips' || p.c === 'ashtrays' || p.c === 'fresh') return p.f === 'refill' ? null : { p: p, off: 10, same: true };
+    var r = PAIR[p.c], i, q; if (!r || !p.m[0]) return null;
+    for (i = 0; i < r.length; i++) { q = pick(list, p.m[0], r[i][0]); if (q) return { p: q, off: r[i][1] }; }
+    return null;
+  }
+  return { flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, variantColors: variantColors, card: card, pick: pick, setRoot: function (r) { root = r; } };
 })();
 if (typeof module !== 'undefined') module.exports = VS;

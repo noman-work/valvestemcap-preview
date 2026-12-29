@@ -44,6 +44,14 @@
   });
   document.addEventListener('change', function (ev) { if (ev.target.matches('[data-lqi]')) setQty(ev.target.closest('[data-key]').dataset.key, parseInt(ev.target.value, 10)); });
 
+  /* one-tap offer: turn a single item into a set. Discounts are the shop's own bundle rules. */
+  function offer(it) { var p = byId[it.id], r = VS.partner(PRODUCTS, p); if (!r) return null; var b = r.same ? it : item(r.p, r.p.v ? r.p.v[0] : null), f = it.p + b.p, t = Math.round(f * (100 - r.off) / 100); return { items: [it, b], p: r.p, off: r.off, same: r.same, full: f, now: t, name: r.same ? '2 ' + ({ clips: 'sunglasses holders', ashtrays: 'ashtrays', fresh: 'air fresheners' })[p.c] : VS.CATS[p.c].one + ' + ' + VS.CATS[r.p.c].one.toLowerCase() }; }
+  function upsell() {
+    if (st.cart.some(function (l) { return l.off; })) return ''; var l = st.cart.filter(function (x) { return offer(x.items[0]); })[0]; if (!l) return ''; var o = offer(l.items[0]);
+    return '<div class="upsell"><div class="line-pic k-' + o.items[1].k + '"><img src="' + VS.img(o.items[1].img) + '" alt="" width="72" height="72"></div><p><strong>' + (o.same ? 'Add a second one' : 'Add the matching ' + VS.CATS[o.p.c].one.toLowerCase()) + '</strong><br>Both for ' + VS.money(o.now) + ' <s>' + VS.money(o.full) + '</s></p><button type="button" class="btn small dark" data-upsell="' + VS.esc(l.key) + '">Add, ' + o.off + '% off both</button></div>';
+  }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-upsell]'); if (!b) return; var i = st.cart.findIndex(function (x) { return x.key === b.dataset.upsell; }), l = st.cart[i]; if (!l) return; var o = offer(l.items[0]); if (l.qty > 1) l.qty--; else st.cart.splice(i, 1); add(o.items, 1, o.off, o.name); });
+
   /* toast with optional undo */
   var tt; function toast(msg, label, fn) {
     var t = $('[data-toast]'), host = $('dialog[open]') || document.body; host.appendChild(t); t.textContent = ''; var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
@@ -114,10 +122,11 @@
     $$('[data-wish-count]').forEach(function (e) { e.textContent = st.wish.length; e.hidden = !st.wish.length; });
     $$('[data-wish]').forEach(function (e) { e.setAttribute('aria-pressed', st.wish.indexOf(+e.dataset.wish) > -1); });
     $$('[data-make-name]').forEach(function (e) { e.textContent = st.make ? makeBy[st.make].n : 'Choose'; });
-    $('.make-btn').toggleAttribute('data-on', !!st.make);
-    $('[data-mini-cart]').innerHTML = st.cart.length ? linesHtml() + '<div class="cart-foot"><p class="sum-row total"><span>Total</span><span>' + VS.money(total()) + '</span></p><p class="note">Free shipping</p><a class="btn" href="' + VS.url('checkout') + '">Check out</a><a class="btn ghost" href="' + VS.url('cart') + '">View cart</a></div>' : '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a></p>';
+    $$('.make-btn').forEach(function (e) { e.toggleAttribute('data-on', !!st.make); });
+    $$('[data-acc-label]').forEach(function (e) { e.textContent = st.user ? 'My account' : 'Sign in'; });
+    $('[data-mini-cart]').innerHTML = st.cart.length ? linesHtml() + upsell() + '<div class="cart-foot"><p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + VS.money(total()) + '</span></p><a class="btn" href="' + VS.url('checkout') + '">Check out</a><a class="btn ghost" href="' + VS.url('cart') + '">View cart</a></div>' : '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a> <a class="btn ghost" href="' + VS.url('sale') + '">See the sale</a></p>';
   });
-  window.APP = { $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
+  window.APP = { offer: offer, upsell: upsell, $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
   load(); document.addEventListener('DOMContentLoaded', paint);
   window.addEventListener('pageshow', function (e) { if (e.persisted) { load(); paint(); } });
 })();
