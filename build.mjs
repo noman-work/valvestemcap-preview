@@ -1,5 +1,5 @@
 // Builds the whole preview into ./site from ./src.   Run:  node build.mjs
-import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; import { createRequire } from 'module';
 import * as T from './src/site/templates.mjs';
 const require = createRequire(import.meta.url);
 const VS = require('./src/js/core.js');
@@ -25,11 +25,15 @@ fs.copyFileSync('src/css/site.css', OUT + '/assets/site.css');
 for (const f of ['core', 'app', 'home', 'shop', 'product', 'cart', 'bundle', 'account']) fs.copyFileSync(`src/js/${f}.js`, `${OUT}/assets/js/${f}.js`);
 fs.writeFileSync(OUT + '/assets/js/data.js', 'var PRODUCTS=' + JSON.stringify(slim) + ';\nvar MAKES=' + JSON.stringify(makes.map(m => ({ s: m.s, n: m.n, g: m.g, k: m.count }))) + ';\n');
 
+// version query strings (?v=...): made from the file contents, so they change only when a file changes
+const hash = fsList => { const h = crypto.createHash('md5'); for (const f of fsList) h.update(f).update(fs.readFileSync(f)); return h.digest('hex').slice(0, 8); };
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1).flatMap(f => f.name === '.DS_Store' ? [] : f.isDirectory() ? walk(`${d}/${f.name}`) : [`${d}/${f.name}`]);
+const ver = hash([OUT + '/assets/site.css', ...walk(OUT + '/assets/js')]), imgVer = hash([...walk('src/img'), ...walk('src/photos')]);
 let n = 0;
-const ctx = { VS, products, slim, makes, tags, info, policies };
+const ctx = { ver, imgVer, VS, products, slim, makes, tags, info, policies };
 for (const pg of T.pages(ctx)) {
   const depth = pg.path ? pg.path.split('/').length : 0;
-  VS.setRoot('../'.repeat(depth) || './');
+  VS.setRoot('../'.repeat(depth) || './', imgVer);
   const body = pg.render();
   const html = T.layout(ctx, pg, body, '../'.repeat(depth) || './');
   const dir = path.join(OUT, pg.path); fs.mkdirSync(dir, { recursive: true });

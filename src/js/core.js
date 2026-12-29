@@ -25,11 +25,11 @@ var VS = (function () {
   /* which finish stands for each type when we show one item per type */
   var PREF = ['black-badge', 'black-engraved', 'chrome', 'carbon-metal', 'carbon', 'clip-plastic', 'clip-chrome', 'clip-metal', 'ashtray-alu', 'ashtray-abs', 'bolts-black', 'bolts-silver'];
   var HEX = { Black: '#1b1e22', Silver: '#c3c9ce', Chrome: 'linear-gradient(135deg,#f7f9fa 0 40%,#97a1a9 40% 62%,#e2e7ea 62%)', Grey: '#747d85', Red: '#c9202b', Blue: '#2658b8', Orange: '#e8662c', White: '#ffffff', Brown: '#7a5338', Gold: '#caa24a', 'Neo chrome': 'linear-gradient(135deg,#7a4fc0,#2ea39a 50%,#e0a83a)' };
-  var root = '';
+  var root = '', ver = '';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function money(c) { return '$' + (c / 100).toFixed(2); }
   function url(p, q) { return root + (p ? p + '/' : '') + 'index.html' + (q || ''); }
-  function img(id, big) { return root + 'assets/img/' + (big ? 'p' : 't') + '/' + id + '.webp'; }
+  function img(id, big) { return root + 'assets/img/' + (big ? 'p' : 't') + '/' + id + '.webp' + (ver ? '?v=' + ver : ''); }
   function priceHtml(p) {
     if (p.hi > p.p) return '<span class="now">From ' + money(p.p) + '</span>' + (p.r > p.p ? ' <s><span class="vh">Old price </span>' + money(p.r) + '</s>' : '');
     if (p.r > p.p) return '<span class="now">' + money(p.p) + '</span> <s><span class="vh">Old price </span>' + money(p.r) + '</s>';
@@ -76,6 +76,6 @@ var VS = (function () {
     for (i = 0; i < r.length; i++) { q = pick(list, p.m[0], r[i][0]); if (q) return { p: q, off: r[i][1] }; }
     return null;
   }
-  return { flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, variantColors: variantColors, card: card, pick: pick, setRoot: function (r) { root = r; } };
+  return { flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, variantColors: variantColors, card: card, pick: pick, setRoot: function (r, v) { root = r; if (v) ver = v; } };
 })();
 if (typeof module !== 'undefined') module.exports = VS;

@@ -1,7 +1,7 @@
 /* Site-wide: saved cart, wishlist and make; header search; side sheets; card buttons. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  VS.setRoot(document.documentElement.dataset.root);
+  VS.setRoot(document.documentElement.dataset.root, document.documentElement.dataset.v);
   var byId = {}; PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   var makeBy = {}; MAKES.forEach(function (m) { makeBy[m.s] = m; });
 
