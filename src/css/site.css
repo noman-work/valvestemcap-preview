@@ -362,6 +362,21 @@ details summary{cursor:pointer}.prose details{border-bottom:1px solid var(--line
 .foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:18px 26px;font-size:15px}.foot-end p{margin:0}
 
 /* sheets */
+html{scrollbar-gutter:stable}
+@keyframes from-left{from{transform:translateX(-100%)}}
+@keyframes from-right{from{transform:translateX(100%)}}
+@keyframes from-below{from{transform:translateY(100%)}}
+@keyframes settle{from{transform:translateX(-34px)}}
+@keyframes dim{from{opacity:0}}
+dialog.sheet[open]{animation:from-right .42s cubic-bezier(.22,.9,.26,1);transition:transform .26s cubic-bezier(.4,0,.7,.2);will-change:transform;overscroll-behavior:contain}
+dialog.left[open]{animation-name:from-left}
+dialog.sheet[open]::backdrop{animation:dim .36s ease-out;transition:opacity .26s ease-in}
+dialog.sheet.drag{transition:none}
+dialog.sheet.closing{transform:translateX(100%)!important}dialog.left.closing{transform:translateX(-100%)!important}
+dialog.sheet.closing::backdrop{opacity:0}
+/* the 4 menu blocks follow the panel in, a beat apart */
+.menu[open]>:nth-child(n+2){animation:settle .42s cubic-bezier(.22,.9,.26,1) backwards;animation-delay:.02s}
+.menu[open]>:nth-child(3){animation-delay:.05s}.menu[open]>:nth-child(4){animation-delay:.08s}.menu[open]>:nth-child(n+5){animation-delay:.11s}
 dialog.sheet{border:0;padding:20px 24px 28px;margin:0;height:100dvh;max-height:none;width:min(440px,100vw);max-width:100vw;background:#fff;color:var(--ink);overflow:auto}
 dialog.right{margin-left:auto}dialog::backdrop{background:rgba(16,20,24,.62)}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sheet-head h2{font-size:26px}
@@ -394,7 +409,8 @@ dialog.right{margin-left:auto}dialog::backdrop{background:rgba(16,20,24,.62)}
   .acc-nav ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0}.acc-nav a,.acc-nav button{flex-direction:column;justify-content:center;gap:7px;padding:13px 4px;background:var(--alu);text-align:center;font-size:15px;height:100%}
   .buybar{position:fixed;z-index:30;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px}.buybar.show{display:flex}.buybar p{margin:0;min-width:0;line-height:1.3}.buybar p span:first-child{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.buybar .btn{flex:none;padding-inline:20px}
   body:has(.buybar.show) .toast{bottom:88px}
-  dialog.menu{width:min(440px,100vw)}
+  dialog.menu{width:min(400px,89vw)}
+  .filters.open{animation:from-below .38s cubic-bezier(.22,.9,.26,1)}.filters.closing{transform:translateY(100%);transition:transform .24s cubic-bezier(.4,0,.7,.2)}
   .compare,.mix-grid,.make-group,.pdp,.cart-grid,.co-grid,.builder,.doc-grid,.contact,.about-top,.acct,.track,.posts{grid-template-columns:minmax(0,1fr)}
   .gal{position:static}.b-sum,.co-sum,.cart-sum{position:static}
   .shelf{grid-template-columns:repeat(7,148px)}
@@ -427,4 +443,4 @@ dialog.right{margin-left:auto}dialog::backdrop{background:rgba(16,20,24,.62)}
   .wish-row{grid-template-columns:76px 1fr;gap:6px 14px}.wish-row>:nth-child(n+3){grid-column:2}
   .compare thead{display:none}.compare table,.compare tbody{display:block}.compare tr{display:grid;grid-template-columns:84px 1fr auto;gap:0 14px;padding:12px 0;border-bottom:1px solid var(--line)}.compare td,.compare tbody th{border:0;padding:0;font-size:15px}.compare tbody th{font-size:17px;grid-column:2/4;grid-row:1}.cmp-pic{grid-row:1/4;width:auto}.cmp-pic img{width:80px;height:80px}.compare td:nth-child(3){grid-column:2/4;grid-row:2}.compare td:nth-child(4){grid-column:2;grid-row:3}.compare td:nth-child(5){display:none}.compare td:nth-child(6){grid-column:3;grid-row:3}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none!important;animation:none!important}}

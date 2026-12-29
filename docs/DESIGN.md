@@ -35,5 +35,5 @@ Buttons 5 px corners, fields 3 px, photo tiles 4 px, search and make button roun
 Short, plain sentences and US spelling. Buttons say what happens. No claims that the live site cannot support.
 
 ## Motion
-Only the photo change, under 300 ms. Off when the visitor asks for reduced motion.
+The photo change, and panels (menu, cart, make, filters) that slide in for 0.42 s and out for 0.26 s. They can be swiped away. Off when the visitor asks for reduced motion.
 

@@ -54,17 +54,37 @@
 
   /* toast with optional undo */
   var tt; function toast(msg, label, fn) {
-    var t = $('[data-toast]'), host = $('dialog[open]') || document.body; host.appendChild(t); t.textContent = ''; var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
+    var t = $('[data-toast]'), host = $('dialog[open]:not(.closing)') || document.body; host.appendChild(t); t.textContent = ''; var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
     if (label) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = function () { t.textContent = ''; fn(); }; t.appendChild(b); }
     clearTimeout(tt); tt = setTimeout(function () { t.textContent = ''; }, 6000);
   }
 
   /* sheets */
-  function openSheet(id) { var d = document.getElementById(id); if (id === 'makes') makeList(''); if (!d.open) { $$('dialog[open]').forEach(function (x) { x.close(); }); d.showModal(); } }
+  /* Panels slide out before they close. A finished timer, not only the animation event, makes sure they always close. */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function closeSheet(d, then) {
+    if (!d || !d.open || d.classList.contains('closing')) return;
+    function end() { clearTimeout(t); d.classList.remove('closing'); d.style.transform = ''; d.close(); if (then) then(); }
+    if (calm.matches) { d.close(); if (then) then(); return; }
+    d.classList.add('closing'); var t = setTimeout(end, 270);
+  }
+  document.querySelectorAll('dialog.sheet').forEach(function (d) {
+    d.addEventListener('cancel', function (e) { e.preventDefault(); closeSheet(d); });
+    /* swipe the panel back to the side it came from */
+    var x0, y0, dx = 0, on = false, dir = d.classList.contains('left') ? -1 : 1;
+    d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; on = false; }, { passive: true });
+    d.addEventListener('touchmove', function (e) { var x = e.touches[0].clientX - x0, y = e.touches[0].clientY - y0; if (!on && Math.abs(x) > 12 && Math.abs(x) > Math.abs(y) * 1.6) { on = true; d.classList.add('drag'); } if (on) { dx = x * dir > 0 ? x : 0; d.style.transform = 'translateX(' + dx + 'px)'; } }, { passive: true });
+    function up() { if (!on) return; on = false; d.classList.remove('drag'); if (Math.abs(dx) > 80) closeSheet(d); else d.style.transform = ''; }
+    d.addEventListener('touchend', up); d.addEventListener('touchcancel', up);
+  });
+  /* menu photos are ready before the first tap */
+  window.addEventListener('load', function () { $$('#menu img').forEach(function (i) { i.loading = 'eager'; }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) $$('dialog[open]').forEach(function (d) { d.classList.remove('closing'); d.style.transform = ''; d.close(); }); });
+  function openSheet(id) { var d = document.getElementById(id); if (id === 'makes') makeList(''); if (d.classList.contains('closing')) return setTimeout(function () { openSheet(id); }, 280); if (!d.open) { $$('dialog[open]').forEach(function (x) { closeSheet(x); }); d.showModal(); } }
   document.addEventListener('click', function (ev) {
     var o = ev.target.closest('[data-open]'); if (o) openSheet(o.dataset.open);
-    var c = ev.target.closest('[data-close]'); if (c) c.closest('dialog').close();
-    if (ev.target.matches && ev.target.matches('dialog.sheet')) { var r = ev.target.getBoundingClientRect(); if (ev.clientX && (ev.clientX < r.left || ev.clientX > r.right)) ev.target.close(); }
+    var c = ev.target.closest('[data-close]'); if (c) closeSheet(c.closest('dialog'));
+    if (ev.target.matches && ev.target.matches('dialog.sheet')) { var r = ev.target.getBoundingClientRect(); if (ev.clientX && (ev.clientX < r.left || ev.clientX > r.right)) closeSheet(ev.target); }
   });
 
   /* make */
@@ -75,8 +95,8 @@
     $('[data-make-list]').innerHTML = h || '<p>No make with that name. Check the spelling, or <a href="' + VS.url('contact-us') + '">ask us</a>.</p>'; $('[data-make-clear]').hidden = !st.make;
   }
   $('[data-make-filter]').addEventListener('input', function () { makeList(this.value); });
-  $('[data-make-clear]').addEventListener('click', function () { setMake(null); $('#makes').close(); toast('Showing all makes.'); });
-  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-set-make]'); if (!b) return; setMake(b.dataset.setMake); $('#makes').close(); $('[data-make-filter]').value = ''; toast(makeBy[st.make].n + ' parts now come first.', 'See them all', function () { location.href = VS.url('product-tag/' + st.make); }); });
+  $('[data-make-clear]').addEventListener('click', function () { setMake(null); closeSheet($('#makes')); toast('Showing all makes.'); });
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-set-make]'); if (!b) return; setMake(b.dataset.setMake); closeSheet($('#makes')); $('[data-make-filter]').value = ''; toast(makeBy[st.make].n + ' parts now come first.', 'See them all', function () { location.href = VS.url('product-tag/' + st.make); }); });
 
   /* card buttons */
   document.addEventListener('click', function (ev) {
