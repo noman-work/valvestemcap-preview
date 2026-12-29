@@ -1,0 +1,1459 @@
+{
+"makes": [
+{
+"s": "abt",
+"n": "ABT",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 1,
+"bolts": 1
+}
+},
+{
+"s": "ac-schnitzer",
+"n": "AC Schnitzer",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "acura",
+"n": "Acura",
+"g": "car",
+"count": 5,
+"c": {
+"caps": 3,
+"clips": 1,
+"fresh": 1
+}
+},
+{
+"s": "advan",
+"n": "Advan",
+"g": "wheel",
+"count": 2,
+"c": {
+"stickers": 1,
+"caps": 1
+}
+},
+{
+"s": "alfa-romeo",
+"n": "Alfa Romeo",
+"g": "car",
+"count": 12,
+"c": {
+"caps": 3,
+"keys": 8,
+"ashtrays": 1
+}
+},
+{
+"s": "amg",
+"n": "AMG",
+"g": "car",
+"count": 24,
+"c": {
+"keys": 12,
+"caps": 6,
+"bolts": 2,
+"frames": 1,
+"clips": 1,
+"ashtrays": 2
+}
+},
+{
+"s": "anrky",
+"n": "Anrky",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "aprilia",
+"n": "Aprilia",
+"g": "bike",
+"count": 5,
+"c": {
+"caps": 1,
+"keys": 4
+}
+},
+{
+"s": "aston-martin",
+"n": "Aston Martin",
+"g": "car",
+"count": 8,
+"c": {
+"caps": 1,
+"keys": 5,
+"ashtrays": 2
+}
+},
+{
+"s": "audi",
+"n": "Audi",
+"g": "car",
+"count": 47,
+"c": {
+"caps": 14,
+"clips": 3,
+"keys": 21,
+"bolts": 4,
+"frames": 3,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "avid1",
+"n": "Avid1",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "bbs",
+"n": "BBS",
+"g": "wheel",
+"count": 5,
+"c": {
+"caps": 5
+}
+},
+{
+"s": "bc-forged",
+"n": "BC Forged",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "benelli",
+"n": "Benelli",
+"g": "bike",
+"count": 2,
+"c": {
+"keys": 2
+}
+},
+{
+"s": "bentley",
+"n": "Bentley",
+"g": "car",
+"count": 16,
+"c": {
+"caps": 5,
+"keys": 7,
+"clips": 1,
+"fresh": 1,
+"ashtrays": 1,
+"hangers": 1
+}
+},
+{
+"s": "black-rhino",
+"n": "Black Rhino",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "bmw",
+"n": "BMW",
+"g": "car",
+"count": 56,
+"c": {
+"caps": 21,
+"clips": 3,
+"keys": 16,
+"bolts": 6,
+"frames": 3,
+"badges": 2,
+"fresh": 1,
+"ashtrays": 3,
+"hangers": 1
+}
+},
+{
+"s": "brabus",
+"n": "Brabus",
+"g": "wheel",
+"count": 3,
+"c": {
+"caps": 1,
+"keys": 2
+}
+},
+{
+"s": "breyton",
+"n": "Breyton",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "buell",
+"n": "Buell",
+"g": "bike",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "buick",
+"n": "Buick",
+"g": "car",
+"count": 9,
+"c": {
+"caps": 2,
+"keys": 4,
+"clips": 2,
+"fresh": 1
+}
+},
+{
+"s": "byd",
+"n": "BYD",
+"g": "car",
+"count": 3,
+"c": {
+"keys": 2,
+"fresh": 1
+}
+},
+{
+"s": "cadillac",
+"n": "Cadillac",
+"g": "car",
+"count": 24,
+"c": {
+"caps": 6,
+"clips": 3,
+"keys": 8,
+"ashtrays": 2,
+"bolts": 2,
+"fresh": 1,
+"frames": 1,
+"hangers": 1
+}
+},
+{
+"s": "carlsson",
+"n": "Carlsson",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "ccw",
+"n": "CCW",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "chevrolet",
+"n": "Chevrolet",
+"g": "car",
+"count": 50,
+"c": {
+"caps": 23,
+"clips": 2,
+"keys": 14,
+"ashtrays": 3,
+"bolts": 2,
+"frames": 4,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "chrysler",
+"n": "Chrysler",
+"g": "car",
+"count": 4,
+"c": {
+"caps": 2,
+"keys": 2
+}
+},
+{
+"s": "citroen",
+"n": "Citroën",
+"g": "car",
+"count": 3,
+"c": {
+"caps": 2,
+"fresh": 1
+}
+},
+{
+"s": "continental",
+"n": "Continental",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "dick-cepek",
+"n": "Dick Cepek",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "dodge",
+"n": "Dodge",
+"g": "car",
+"count": 14,
+"c": {
+"caps": 9,
+"keys": 3,
+"bolts": 2
+}
+},
+{
+"s": "ducati",
+"n": "Ducati",
+"g": "bike",
+"count": 5,
+"c": {
+"keys": 4,
+"caps": 1
+}
+},
+{
+"s": "enkei",
+"n": "Enkei",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "f1r",
+"n": "F1R",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "ferrari",
+"n": "Ferrari",
+"g": "car",
+"count": 21,
+"c": {
+"caps": 7,
+"bolts": 2,
+"clips": 1,
+"keys": 8,
+"frames": 1,
+"ashtrays": 2
+}
+},
+{
+"s": "fiat",
+"n": "Fiat",
+"g": "car",
+"count": 4,
+"c": {
+"caps": 3,
+"ashtrays": 1
+}
+},
+{
+"s": "ford",
+"n": "Ford",
+"g": "car",
+"count": 48,
+"c": {
+"clips": 1,
+"caps": 15,
+"keys": 23,
+"ashtrays": 3,
+"bolts": 4,
+"fresh": 2
+}
+},
+{
+"s": "forgestar",
+"n": "Forgestar",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "forgiato",
+"n": "Forgiato",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 2
+}
+},
+{
+"s": "fuel",
+"n": "Fuel Off-Road",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "gmc",
+"n": "GMC",
+"g": "car",
+"count": 11,
+"c": {
+"ashtrays": 2,
+"keys": 3,
+"caps": 4,
+"clips": 1,
+"hangers": 1
+}
+},
+{
+"s": "goodyear",
+"n": "Goodyear",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "hankook",
+"n": "Hankook",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "harley-davison",
+"n": "Harley-Davidson",
+"g": "bike",
+"count": 9,
+"c": {
+"caps": 7,
+"keys": 2
+}
+},
+{
+"s": "holden",
+"n": "Holden",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "honda",
+"n": "Honda",
+"g": "car",
+"count": 31,
+"c": {
+"clips": 3,
+"caps": 9,
+"keys": 13,
+"bolts": 2,
+"ashtrays": 1,
+"fresh": 1,
+"frames": 1,
+"hangers": 1
+}
+},
+{
+"s": "hre",
+"n": "HRE",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "hummer",
+"n": "Hummer",
+"g": "car",
+"count": 6,
+"c": {
+"caps": 6
+}
+},
+{
+"s": "hyundai",
+"n": "Hyundai",
+"g": "car",
+"count": 15,
+"c": {
+"ashtrays": 1,
+"clips": 2,
+"keys": 8,
+"caps": 3,
+"fresh": 1
+}
+},
+{
+"s": "indian",
+"n": "Indian",
+"g": "bike",
+"count": 2,
+"c": {
+"keys": 2
+}
+},
+{
+"s": "infiniti",
+"n": "Infiniti",
+"g": "car",
+"count": 5,
+"c": {
+"clips": 1,
+"caps": 3,
+"fresh": 1
+}
+},
+{
+"s": "jaguar",
+"n": "Jaguar",
+"g": "car",
+"count": 22,
+"c": {
+"clips": 2,
+"keys": 5,
+"caps": 7,
+"ashtrays": 2,
+"bolts": 4,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "jeep",
+"n": "Jeep",
+"g": "car",
+"count": 12,
+"c": {
+"clips": 2,
+"keys": 5,
+"caps": 2,
+"bolts": 2,
+"fresh": 1
+}
+},
+{
+"s": "kawasaki",
+"n": "Kawasaki",
+"g": "bike",
+"count": 9,
+"c": {
+"keys": 5,
+"caps": 4
+}
+},
+{
+"s": "konig",
+"n": "Konig",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "ktm",
+"n": "KTM",
+"g": "bike",
+"count": 6,
+"c": {
+"bolts": 1,
+"caps": 1,
+"keys": 4
+}
+},
+{
+"s": "lamborghini",
+"n": "Lamborghini",
+"g": "car",
+"count": 9,
+"c": {
+"caps": 3,
+"ashtrays": 2,
+"keys": 4
+}
+},
+{
+"s": "lancia",
+"n": "Lancia",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "land-rover",
+"n": "Land Rover",
+"g": "car",
+"count": 23,
+"c": {
+"caps": 6,
+"clips": 2,
+"keys": 7,
+"bolts": 4,
+"frames": 1,
+"fresh": 1,
+"ashtrays": 1,
+"hangers": 1
+}
+},
+{
+"s": "lexani",
+"n": "Lexani",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "lexus",
+"n": "Lexus",
+"g": "car",
+"count": 25,
+"c": {
+"clips": 2,
+"keys": 11,
+"caps": 5,
+"ashtrays": 2,
+"bolts": 2,
+"fresh": 1,
+"frames": 1,
+"hangers": 1
+}
+},
+{
+"s": "lincoln",
+"n": "Lincoln",
+"g": "car",
+"count": 6,
+"c": {
+"caps": 2,
+"keys": 3,
+"fresh": 1
+}
+},
+{
+"s": "lotus",
+"n": "Lotus",
+"g": "car",
+"count": 6,
+"c": {
+"caps": 3,
+"bolts": 2,
+"ashtrays": 1
+}
+},
+{
+"s": "maserati",
+"n": "Maserati",
+"g": "car",
+"count": 17,
+"c": {
+"caps": 5,
+"clips": 2,
+"keys": 6,
+"ashtrays": 1,
+"bolts": 2,
+"fresh": 1
+}
+},
+{
+"s": "maybach",
+"n": "Maybach",
+"g": "car",
+"count": 8,
+"c": {
+"clips": 1,
+"caps": 1,
+"keys": 6
+}
+},
+{
+"s": "mayhem",
+"n": "Mayhem",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "mazda",
+"n": "Mazda",
+"g": "car",
+"count": 8,
+"c": {
+"clips": 1,
+"ashtrays": 1,
+"keys": 4,
+"fresh": 1,
+"caps": 1
+}
+},
+{
+"s": "mclaren",
+"n": "McLaren",
+"g": "car",
+"count": 8,
+"c": {
+"caps": 2,
+"keys": 5,
+"frames": 1
+}
+},
+{
+"s": "mercedes-benz",
+"n": "Mercedes-Benz",
+"g": "car",
+"count": 30,
+"c": {
+"caps": 8,
+"keys": 12,
+"ashtrays": 2,
+"bolts": 4,
+"clips": 2,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "mercury",
+"n": "Mercury",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "mg",
+"n": "MG",
+"g": "car",
+"count": 7,
+"c": {
+"ashtrays": 1,
+"caps": 1,
+"fresh": 1,
+"keys": 4
+}
+},
+{
+"s": "michelin",
+"n": "Michelin",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "mini-cooper",
+"n": "Mini Cooper",
+"g": "car",
+"count": 15,
+"c": {
+"clips": 3,
+"caps": 3,
+"bolts": 2,
+"keys": 5,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "mitsubishi",
+"n": "Mitsubishi",
+"g": "car",
+"count": 3,
+"c": {
+"caps": 1,
+"keys": 1,
+"fresh": 1
+}
+},
+{
+"s": "momo",
+"n": "Momo",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 2
+}
+},
+{
+"s": "moto-metal",
+"n": "Moto Metal",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "mrr-design",
+"n": "MRR Design",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "mugen",
+"n": "Mugen",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "nissan",
+"n": "Nissan",
+"g": "car",
+"count": 10,
+"c": {
+"keys": 6,
+"caps": 3,
+"fresh": 1
+}
+},
+{
+"s": "novitec",
+"n": "Novitec",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "oldsmobile",
+"n": "Oldsmobile",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "oz-racing",
+"n": "OZ Racing",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 2
+}
+},
+{
+"s": "peugeot",
+"n": "Peugeot",
+"g": "car",
+"count": 1,
+"c": {
+"ashtrays": 1
+}
+},
+{
+"s": "pirelli",
+"n": "Pirelli",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "pontiac",
+"n": "Pontiac",
+"g": "car",
+"count": 6,
+"c": {
+"keys": 2,
+"caps": 4
+}
+},
+{
+"s": "porsche",
+"n": "Porsche",
+"g": "car",
+"count": 31,
+"c": {
+"caps": 14,
+"clips": 2,
+"ashtrays": 2,
+"bolts": 2,
+"keys": 8,
+"frames": 1,
+"fresh": 1,
+"hangers": 1
+}
+},
+{
+"s": "pro-comp",
+"n": "Pro Comp",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "range-rover",
+"n": "Range Rover",
+"g": "car",
+"count": 15,
+"c": {
+"caps": 5,
+"keys": 8,
+"frames": 1,
+"hangers": 1
+}
+},
+{
+"s": "rays",
+"n": "Rays",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "rbp",
+"n": "RBP",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "renault",
+"n": "Renault",
+"g": "car",
+"count": 4,
+"c": {
+"ashtrays": 1,
+"caps": 3
+}
+},
+{
+"s": "rennen",
+"n": "Rennen",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "rohana",
+"n": "Rohana",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "rolls-royce",
+"n": "Rolls-Royce",
+"g": "car",
+"count": 8,
+"c": {
+"keys": 3,
+"caps": 5
+}
+},
+{
+"s": "rotiform",
+"n": "Rotiform",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 2
+}
+},
+{
+"s": "saab",
+"n": "Saab",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "saturn",
+"n": "Saturn",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "scion",
+"n": "Scion",
+"g": "car",
+"count": 2,
+"c": {
+"caps": 1,
+"keys": 1
+}
+},
+{
+"s": "seat",
+"n": "SEAT",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "skoda",
+"n": "Skoda",
+"g": "car",
+"count": 3,
+"c": {
+"caps": 2,
+"fresh": 1
+}
+},
+{
+"s": "ssr",
+"n": "SSR",
+"g": "wheel",
+"count": 2,
+"c": {
+"caps": 2
+}
+},
+{
+"s": "subaru",
+"n": "Subaru",
+"g": "car",
+"count": 12,
+"c": {
+"caps": 3,
+"keys": 6,
+"fresh": 1,
+"bolts": 2
+}
+},
+{
+"s": "suzuki",
+"n": "Suzuki",
+"g": "car",
+"count": 4,
+"c": {
+"ashtrays": 1,
+"caps": 1,
+"keys": 2
+}
+},
+{
+"s": "techart",
+"n": "Techart",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "tesla",
+"n": "Tesla",
+"g": "car",
+"count": 16,
+"c": {
+"caps": 6,
+"clips": 2,
+"keys": 4,
+"frames": 2,
+"fresh": 1,
+"ashtrays": 1
+}
+},
+{
+"s": "tis",
+"n": "TIS",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "toyo",
+"n": "Toyo",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "toyota",
+"n": "Toyota",
+"g": "car",
+"count": 29,
+"c": {
+"clips": 2,
+"caps": 7,
+"keys": 11,
+"ashtrays": 2,
+"fresh": 1,
+"frames": 3,
+"hangers": 1,
+"bolts": 2
+}
+},
+{
+"s": "trd",
+"n": "TRD",
+"g": "wheel",
+"count": 6,
+"c": {
+"caps": 2,
+"keys": 3,
+"bolts": 1
+}
+},
+{
+"s": "triumph",
+"n": "Triumph",
+"g": "bike",
+"count": 7,
+"c": {
+"keys": 6,
+"caps": 1
+}
+},
+{
+"s": "tsw",
+"n": "TSW",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "ultra-motorsports",
+"n": "Ultra Motorsports",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "vauxhall",
+"n": "Vauxhall",
+"g": "car",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "vespa",
+"n": "Vespa",
+"g": "bike",
+"count": 8,
+"c": {
+"keys": 7,
+"caps": 1
+}
+},
+{
+"s": "vision",
+"n": "Vision",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "volk-racing",
+"n": "Volk Racing",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "volkswagen",
+"n": "Volkswagen",
+"g": "car",
+"count": 27,
+"c": {
+"caps": 7,
+"clips": 1,
+"keys": 11,
+"bolts": 4,
+"fresh": 1,
+"ashtrays": 1,
+"frames": 1,
+"hangers": 1
+}
+},
+{
+"s": "volvo",
+"n": "Volvo",
+"g": "car",
+"count": 12,
+"c": {
+"clips": 2,
+"keys": 7,
+"caps": 2,
+"fresh": 1
+}
+},
+{
+"s": "vorsteiner",
+"n": "Vorsteiner",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "vossen",
+"n": "Vossen",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "voxx",
+"n": "Voxx",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "work",
+"n": "Work",
+"g": "wheel",
+"count": 1,
+"c": {
+"caps": 1
+}
+},
+{
+"s": "yamaha",
+"n": "Yamaha",
+"g": "bike",
+"count": 13,
+"c": {
+"keys": 6,
+"bolts": 2,
+"caps": 5
+}
+},
+{
+"s": "zeekr",
+"n": "Zeekr",
+"g": "car",
+"count": 2,
+"c": {
+"keys": 2
+}
+}
+],
+"tags": {
+"car-brands": "Car brands",
+"land-rover": "Land Rover",
+"tire-valve-caps": "Tire Valve Caps",
+"tesla": "Tesla",
+"volkswagen": "Volkswagen",
+"range-rover": "Range Rover",
+"porsche": "Porsche",
+"mercedes-benz": "Mercedes Benz",
+"maserati": "Maserati",
+"harley-davison": "Harley Davison",
+"dodge": "Dodge",
+"chevrolet": "Chevrolet",
+"cadillac": "Cadillac",
+"bmw": "BMW",
+"bentley": "Bentley",
+"audi": "Audi",
+"hyundai": "Hyundai",
+"led-ashtray": "LED Ashtray",
+"gmc": "GMC",
+"keychains": "Keychains",
+"rolls-royce": "Rolls Royce",
+"yamaha": "Yamaha",
+"kawasaki": "Kawasaki",
+"infiniti": "Infiniti",
+"sunglasses-clip-holder": "Sunglasses Clip Holder",
+"mazda": "Mazda",
+"toyota": "Toyota",
+"volvo": "Volvo",
+"mini-cooper": "Mini Cooper",
+"jaguar": "jaguar",
+"ford": "Ford",
+"honda": "Honda",
+"lexus": "Lexus",
+"jeep": "Jeep",
+"hummer": "Hummer",
+"mclaren": "McLaren",
+"scion": "Scion",
+"other-brands": "Other Brands",
+"chrysler": "Chrysler",
+"carlsson": "Carlsson",
+"momo": "Momo",
+"subaru": "Subaru",
+"trd": "TRD",
+"amg": "AMG",
+"ducati": "Ducati",
+"license-plate-bolts": "License Plate Bolts",
+"ktm": "KTM",
+"maybach": "Maybach",
+"pontiac": "Pontiac",
+"triumph": "Triumph",
+"vespa": "Vespa",
+"buick": "Buick",
+"citroen": "Citroen",
+"fiat": "Fiat",
+"bbs": "BBS",
+"holden": "Holden",
+"lincoln": "Lincoln",
+"lotus": "Lotus",
+"acura": "Acura",
+"ferrari": "Ferrari",
+"vision": "Vision",
+"volk-racing": "Volk Racing",
+"ultra-motorsports": "Ultra Motorsports",
+"rohana": "Rohana",
+"ac-schnitzer": "AC Schnitzer",
+"f1r": "F1R",
+"bc-forged": "BC Forged",
+"ccw": "CCW",
+"avid1": "Avid1",
+"rennen": "Rennen",
+"pro-comp": "Pro Comp",
+"ssr": "SSR",
+"tis": "Tis",
+"techart": "Techart",
+"mrr-design": "MRR Design",
+"rotiform": "Rotiform",
+"mugen": "Mugen",
+"lexani": "Lexani",
+"work": "Work",
+"rbp": "RBP",
+"forgestar": "Forgestar",
+"novitec": "Novitec",
+"moto-metal": "Moto Metal",
+"dick-cepek": "Dick Cepek",
+"konig": "Konig",
+"black-rhino": "Black Rhino",
+"anrky": "Anrky",
+"abt": "ABT",
+"voxx": "Voxx",
+"suzuki": "Suzuki",
+"renault": "Renault",
+"peugeot": "Peugeot",
+"mg": "MG",
+"nissan": "Nissan",
+"advan": "Advan",
+"stickers": "Stickers",
+"vauxhall": "Vauxhall",
+"skoda": "Skoda",
+"pirelli": "Pirelli",
+"fuel": "Fuel",
+"vossen": "Vossen",
+"michelin": "Michelin",
+"mayhem": "Mayhem",
+"forgiato": "Forgiato",
+"mitsubishi": "Mitsubishi",
+"hre": "HRE",
+"continental": "Continental",
+"enkei": "Enkei",
+"vorsteiner": "Vorsteiner",
+"breyton": "Breyton",
+"hankook": "Hankook",
+"aprilia": "Aprilia",
+"goodyear": "Goodyear",
+"tsw": "TSW",
+"rays": "Rays",
+"toyo": "Toyo",
+"oldsmobile": "Oldsmobile",
+"saturn": "Saturn",
+"lancia": "Lancia",
+"oz-racing": "OZ Racing",
+"mercury": "Mercury",
+"buell": "Buell",
+"brabus": "Brabus",
+"saab": "Saab",
+"lamborghini": "Lamborghini",
+"seat": "SEAT",
+"alfa-romeo": "Alfa Romeo",
+"license-plate-frames": "License Plate Frames",
+"new-arrival": "New Arrival",
+"aston-martin": "Aston Martin",
+"badges": "Badges for Cars — Valvestemcap Selection",
+"seat-belt-pad": "Seat Belt Pad",
+"byd": "BYD",
+"misubishi": "Misubishi",
+"mustang": "Mustang",
+"headrest-hanger": "Headrest Hanger",
+"zeekr": "Zeekr",
+"benelli": "Benelli",
+"indian": "Indian"
+}
+}

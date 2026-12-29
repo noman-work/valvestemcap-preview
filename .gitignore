@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+__pycache__/
+# raw copy of the live site and private notes for the owner: stay on this computer
+research/
+OPEN-QUESTIONS.md
+# built pages: published on the gh-pages branch
+site/
+src/data/pages.json
