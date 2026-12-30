@@ -21,4 +21,4 @@ for p in P:
         for n,x in enumerate(r): i=fitw(A[x],w); cx=300 if len(r)==1 else 165+270*n; c.paste(i,(cx-i.width//2,455-i.height//2))
     else:
         for n,x in enumerate(k): i=fitw(A[x],280); c.paste(i,(155+290*n-i.width//2,300-i.height//2))
-    c.save(f"src/img/p/b{p['id']}.webp",quality=82); c.resize((360,360),Image.LANCZOS).save(f"src/img/t/b{p['id']}.webp",quality=82)
+    c.save(f"src/img/p/b{p['id']}.webp",quality=82); c.save(f"src/img/m/b{p['id']}.webp",quality=82); c.resize((360,360),Image.LANCZOS).save(f"src/img/t/b{p['id']}.webp",quality=82)

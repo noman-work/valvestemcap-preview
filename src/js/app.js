@@ -2,6 +2,7 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   VS.setRoot(document.documentElement.dataset.root, document.documentElement.dataset.v);
+  VS.index(PRODUCTS);
   var byId = {}; PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   var makeBy = {}; MAKES.forEach(function (m) { makeBy[m.s] = m; });
 
@@ -91,18 +92,32 @@
   function setMake(m) { st.make = m || null; save(); }
   function makeList(q) {
     q = q.trim().toLowerCase(); var gs = [['Cars', 'car'], ['Motorcycles and scooters', 'bike'], ['Wheels, tires and tuners', 'wheel']];
-    var h = gs.map(function (g) { var l = MAKES.filter(function (m) { return m.g === g[1] && m.n.toLowerCase().indexOf(q) > -1; }); return l.length ? '<h3>' + g[0] + '</h3><ul>' + l.map(function (m) { return '<li><button type="button" data-set-make="' + m.s + '"' + (st.make === m.s ? ' aria-current="true"' : '') + '>' + VS.esc(m.n) + '</button></li>'; }).join('') + '</ul>' : ''; }).join('');
-    $('[data-make-list]').innerHTML = h || '<p>No make with that name. Check the spelling, or <a href="' + VS.url('contact-us') + '">ask us</a>.</p>'; $('[data-make-clear]').hidden = !st.make;
+    function li(m) { return '<li><button type="button" data-set-make="' + m.s + '"' + (st.make === m.s ? ' aria-current="true"' : '') + '><span>' + VS.esc(m.n) + '</span><span>' + m.k + '</span></button></li>'; }
+    var top = q ? '' : '<h3>Most parts</h3><ul>' + MAKES.slice().sort(function (a, b) { return b.k - a.k; }).slice(0, 8).map(li).join('') + '</ul>';
+    var h = top + gs.map(function (g) { var l = MAKES.filter(function (m) { return m.g === g[1] && m.n.toLowerCase().indexOf(q) > -1; }); return l.length ? '<h3>' + g[0] + '</h3><ul>' + l.map(li).join('') + '</ul>' : ''; }).join('');
+    $('[data-make-list]').innerHTML = h || '<p>No brand with that name. Check the spelling, or <a href="' + VS.url('contact-us') + '">ask us</a>.</p>'; $('[data-make-clear]').hidden = !st.make;
   }
   $('[data-make-filter]').addEventListener('input', function () { makeList(this.value); });
-  $('[data-make-clear]').addEventListener('click', function () { setMake(null); closeSheet($('#makes')); toast('Showing all makes.'); });
-  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-set-make]'); if (!b) return; setMake(b.dataset.setMake); closeSheet($('#makes')); $('[data-make-filter]').value = ''; toast(makeBy[st.make].n + ' parts now come first.', 'See them all', function () { location.href = VS.url('product-tag/' + st.make); }); });
+  $('[data-make-clear]').addEventListener('click', function () { setMake(null); closeSheet($('#makes')); toast('Showing all brands.'); });
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('[data-set-make]'); if (!b) return; var m = b.dataset.setMake; $('[data-make-filter]').value = ''; setMake(m);
+    /* lists filter in place; every other page goes to the brand page */
+    if (document.dispatchEvent(new CustomEvent('brandpick', { detail: m, cancelable: true }))) location.href = VS.url('product-tag/' + m, /product-tag/.test(location.pathname) && /[?&]type=[a-z]+/.test(location.search) ? '?type=' + new URLSearchParams(location.search).get('type') : ''); else closeSheet($('#makes')); });
+
+  /* a color or amount chosen on a card: load the photo first, then swap the card */
+  function pickOn(b) {
+    var c = b.closest('.card'), kv = b.dataset.pick.split(':'), box = document.createElement('ul'), done = false, im = new Image();
+    box.innerHTML = VS.card(byId[kv[0]], { vi: kv[1] == null ? null : +kv[1], now: 1 }); var n = box.firstChild, ni = $('.tile img', n);
+    $$('[data-pick]', c).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    $('[data-wish]', n).setAttribute('aria-pressed', st.wish.indexOf(+kv[0]) > -1);
+    function swap() { if (done || !c.isConnected || b.getAttribute('aria-pressed') !== 'true') return; done = true; var f = c.contains(document.activeElement) && document.activeElement.dataset.pick; c.replaceWith(n); if (f) { var t = $('[data-pick="' + f + '"]', n); if (t) t.focus({ preventScroll: true }); } }
+    im.onload = im.onerror = swap; im.sizes = ni.sizes; im.srcset = ni.srcset; im.src = ni.src; setTimeout(swap, 900);
+  }
 
   /* card buttons */
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest('[data-add]'); if (a) add([item(byId[a.dataset.add])], 1);
+    var a = ev.target.closest('[data-add]'); if (a) { var ap = byId[a.dataset.add]; add([item(ap, a.dataset.vi ? ap.v[+a.dataset.vi] : null)], 1); }
     var w = ev.target.closest('[data-wish]'); if (w) { var id = +w.dataset.wish, i = st.wish.indexOf(id); if (i < 0) st.wish.push(id); else st.wish.splice(i, 1); save(); toast(i < 0 ? 'Saved to your wishlist.' : 'Removed from your wishlist.'); }
-    var s = ev.target.closest('.sw'); if (s) { var c = s.closest('.card'), t = $('.tile', c); $('img', t).src = VS.img(s.dataset.img); t.className = 'tile k-' + s.dataset.k; $$('.sw', c).forEach(function (x) { x.setAttribute('aria-pressed', x === s); }); }
+    var pk = ev.target.closest('[data-pick]'); if (pk && pk.getAttribute('aria-pressed') !== 'true') pickOn(pk);
   });
 
   /* search */
@@ -117,9 +132,9 @@
   var inp = $('#q'), sg = $('#sugg');
   inp.addEventListener('input', function () {
     var q = inp.value.trim(); if (q.length < 2) { sg.hidden = true; return; }
-    var r = search(q), mk = MAKES.filter(function (m) { return m.n.toLowerCase().indexOf(q.toLowerCase()) === 0; }).slice(0, 2);
+    var r = VS.uniq(search(q)), mk = MAKES.filter(function (m) { return m.n.toLowerCase().indexOf(q.toLowerCase()) === 0; }).slice(0, 2);
     r.sort(function (a, b) { return (b.m[0] === st.make) - (a.m[0] === st.make); });
-    sg.innerHTML = (mk.map(function (m) { return '<a class="all" href="' + VS.url('product-tag/' + m.s) + '">All ' + VS.esc(m.n) + ' parts (' + m.k + ')</a>'; }).join('')) + (r.length ? r.slice(0, 6).map(function (p) { return '<a href="' + VS.url('product/' + p.s) + '"><img src="' + VS.img(p.i) + '" alt="" width="48" height="48"><span>' + VS.esc(p.t) + '</span><span>' + VS.money(p.p) + '</span></a>'; }).join('') + (r.length > 6 ? '<a class="all" href="' + VS.url('shop', '?s=' + encodeURIComponent(q)) + '">See all ' + r.length + ' results</a>' : '') : '<p>Nothing found for “' + VS.esc(q) + '”. Try a make, such as Honda.</p>');
+    sg.innerHTML = (mk.map(function (m) { return '<a class="all" href="' + VS.url('product-tag/' + m.s) + '">All ' + VS.esc(m.n) + ' parts (' + m.k + ')</a>'; }).join('')) + (r.length ? r.slice(0, 6).map(function (p) { return '<a href="' + VS.url('product/' + p.s) + '"><img src="' + VS.img(p.i) + '" alt="" width="48" height="48"><span>' + VS.esc(p.t) + '</span><span>' + VS.money(p.p) + '</span></a>'; }).join('') + (r.length > 6 ? '<a class="all" href="' + VS.url('shop', '?s=' + encodeURIComponent(q)) + '">See all ' + r.length + ' results</a>' : '') : '<p>Nothing found for “' + VS.esc(q) + '”. Try a brand, such as Honda.</p>');
     sg.hidden = false;
   });
   document.addEventListener('click', function (ev) { if (!ev.target.closest('[data-search]')) sg.hidden = true; });
@@ -141,7 +156,7 @@
     $$('[data-cart-count]').forEach(function (e) { e.textContent = count(); e.hidden = !count(); });
     $$('[data-wish-count]').forEach(function (e) { e.textContent = st.wish.length; e.hidden = !st.wish.length; });
     $$('[data-wish]').forEach(function (e) { e.setAttribute('aria-pressed', st.wish.indexOf(+e.dataset.wish) > -1); });
-    $$('[data-make-name]').forEach(function (e) { e.textContent = st.make ? makeBy[st.make].n : 'Choose'; });
+    $$('[data-make-name]').forEach(function (e) { e.textContent = st.make ? makeBy[st.make].n : 'Brands'; });
     $$('.make-btn').forEach(function (e) { e.toggleAttribute('data-on', !!st.make); });
     $$('[data-acc-label]').forEach(function (e) { e.textContent = st.user ? 'My account' : 'Sign in'; });
     $('[data-mini-cart]').innerHTML = st.cart.length ? linesHtml() + upsell() + '<div class="cart-foot"><p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + VS.money(total()) + '</span></p><a class="btn" href="' + VS.url('checkout') + '">Check out</a><a class="btn ghost" href="' + VS.url('cart') + '">View cart</a></div>' : '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a> <a class="btn ghost" href="' + VS.url('sale') + '">See the sale</a></p>';

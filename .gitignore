@@ -5,6 +5,6 @@ __pycache__/
 research/
 OPEN-QUESTIONS.md
 # built pages: published on the gh-pages branch
-site/
+/site/
 src/data/pages.json
 SALES-PLAN.md

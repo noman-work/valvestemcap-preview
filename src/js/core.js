@@ -29,7 +29,7 @@ var VS = (function () {
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function money(c) { return '$' + (c / 100).toFixed(2); }
   function url(p, q) { return root + (p ? p + '/' : '') + 'index.html' + (q || ''); }
-  function img(id, big) { return root + 'assets/img/' + (big ? 'p' : 't') + '/' + id + '.webp' + (ver ? '?v=' + ver : ''); }
+  function img(id, big) { return root + 'assets/img/' + (big === 'm' ? 'm' : big ? 'p' : 't') + '/' + id + '.webp' + (ver ? '?v=' + ver : ''); }
   function priceHtml(p) {
     if (p.hi > p.p) return '<span class="now">From ' + money(p.p) + '</span>' + (p.r > p.p ? ' <s><span class="vh">Old price </span>' + money(p.r) + '</s>' : '');
     if (p.r > p.p) return '<span class="now">' + money(p.p) + '</span> <s><span class="vh">Old price </span>' + money(p.r) + '</s>';
@@ -37,26 +37,39 @@ var VS = (function () {
   }
   function colorOf(name) { return { 'Milky White': 'White', 'Dark Grey': 'Grey', 'Light Silver': 'Silver', 'Burgundy Red': 'Red', 'Dark Brown': 'Brown', 'Light Brown': 'Brown' }[name] || name; }
   function swatchBg(name) { return { 'Burgundy Red': '#6d1f29', 'Dark Brown': '#4c3226', 'Light Brown': '#b07a4c', 'Milky White': '#f3f0ea', 'Dark Grey': '#4d545a' }[name] || HEX[colorOf(name)] || '#999'; }
-  function variantColors(p) {
-    var ai = -1, seen = {}, out = [];
-    (p.a || []).forEach(function (a, i) { if (a.n === 'Color') ai = i; });
-    if (ai < 0) return out;
-    p.v.forEach(function (v) { if (!seen[v[0][ai]]) { seen[v[0][ai]] = 1; out.push({ n: v[0][ai], i: v[3], k: v[4] }); } });
-    return out;
-  }
   function flag(p) { return p.r > p.p ? '<span class="flag save">Save ' + money(p.r - p.p) + '</span>' : p.pop && p.pop <= 20 ? '<span class="flag">Best seller</span>' : ''; }
+  /* products that are the same part in another color share p.g (set in build.mjs) */
+  var sibs = {};
+  function index(list) { sibs = {}; list.forEach(function (p) { if (p.g) (sibs[p.g] = sibs[p.g] || []).push(p); }); }
+  function siblings(p) { return p.g ? sibs[p.g] || [] : []; }
+  function uniq(list) { var seen = {}; return list.filter(function (p) { var k = p.g || p.id; if (seen[k]) return false; seen[k] = 1; return true; }); }
+  /* the 1 choice a shopper can make on the card itself: color or number of frames */
+  function choices(p) {
+    var s = siblings(p); if (s.length > 1) return { n: 'Color', l: s.slice().sort(function (a, b) { return a.col[0] < b.col[0] ? -1 : 1; }).map(function (q) { return { t: q.col[0], id: q.id }; }) };
+    if (!p.a || p.a.length !== 1 || !/^(Color|Quantity)$/.test(p.a[0].n)) return null;
+    return { n: p.a[0].n, l: p.v.map(function (v, i) { return { t: v[0][0].replace('1 Pcs', '1 frame').replace('2 Pcs', '2 frames'), id: p.id, vi: i }; }) };
+  }
+  function pic(id) { return 'src="' + img(id) + '" srcset="' + img(id) + ' 360w, ' + img(id, 'm') + ' 680w" sizes="(max-width:600px) 46vw, 320px"'; }
   function card(p, opt) {
     opt = opt || {};
-    var cols = variantColors(p), href = url('product/' + p.s);
-    var sw = cols.length > 1 ? '<div class="card-colors" role="group" aria-label="Colors">' + cols.map(function (c) {
-      return '<button type="button" class="sw" style="--c:' + swatchBg(c.n) + '" data-img="' + c.i + '" data-k="' + c.k + '" aria-label="Show ' + esc(c.n) + '" title="' + esc(c.n) + '"></button>';
-    }).join('') + '</div>' : '';
+    var ch = choices(p), vi = null, cur = p, href, own = ch && p.v;
+    if (own) {
+      vi = opt.vi; if (vi == null && opt.color) ch.l.forEach(function (c) { if (vi == null && colorOf(c.t) === opt.color) vi = c.vi; });
+      if (vi == null) { vi = 0; p.v.forEach(function (v, i) { if (v[3] === p.i) vi = i; }); }
+      var v = p.v[vi]; cur = { p: v[1], hi: v[1], r: v[2], i: opt.vi != null || opt.color ? v[3] : p.i, k: opt.vi != null || opt.color ? v[4] : p.k, pop: p.pop };
+    }
+    href = url('product/' + p.s, own ? '?o=' + vi : '');
+    var on = '', cells = ch ? ch.l.map(function (c) {
+      var x = own ? c.vi === vi : c.id === p.id, col = ch.n === 'Color'; if (x) on = c.t;
+      return '<button type="button" data-pick="' + c.id + (own ? ':' + c.vi : '') + '" aria-pressed="' + x + '"' + (ch.l.length > 2 ? ' aria-label="' + esc(c.t) + '" title="' + esc(c.t) + '"' : '') + '>' + (col ? '<i style="--c:' + swatchBg(c.t) + '"></i>' : '') + (ch.l.length > 2 ? '' : '<span>' + esc(c.t) + '</span>') + '</button>';
+    }).join('') : '';
     return '<li class="card" data-id="' + p.id + '">' +
-      '<a class="tile k-' + p.k + '" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + img(p.i) + '" alt="" width="360" height="360" loading="lazy"></a>' + flag(p) +
+      '<a class="tile k-' + cur.k + '" href="' + href + '" tabindex="-1" aria-hidden="true"><img ' + pic(cur.i) + ' alt="" width="360" height="360"' + (opt.now ? '' : ' loading="lazy"') + '></a>' +
       '<button type="button" class="wish" data-wish="' + p.id + '" aria-pressed="false" aria-label="Save ' + esc(p.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.400 12 20 12 20z"/></svg></button>' +
-      '<h3><a href="' + href + '">' + esc(p.t) + '</a></h3>' + sw +
-      '<div class="card-foot"><p class="price">' + priceHtml(p) + '</p>' +
-      (p.v && p.v.length ? '<a class="btn small dark" href="' + href + '" aria-label="Choose options for ' + esc(p.t) + '">Choose options</a>' : '<button type="button" class="btn small dark" data-add="' + p.id + '" aria-label="Add ' + esc(p.t) + ' to cart">Add to cart</button>') +
+      '<h3><a href="' + href + '">' + esc(p.t) + '</a></h3>' + (ch && ch.l.length > 2 ? '<p class="card-on">Color: ' + esc(on) + '</p>' : '') +
+      '<div class="card-foot">' + (ch ? '<div class="cells" role="group" aria-label="' + (ch.n === 'Color' ? 'Color' : 'How many') + '">' + cells + '</div>' : '') +
+      '<p class="price">' + priceHtml(cur) + ' ' + flag(cur) + '</p>' +
+      (p.v && !own ? '<a class="btn small dark" href="' + href + '" aria-label="Choose options for ' + esc(p.t) + '">Choose options</a>' : '<button type="button" class="btn small dark" data-add="' + p.id + '"' + (own ? ' data-vi="' + vi + '"' : '') + ' aria-label="Add ' + esc(p.t) + (on ? ', ' + esc(on) : '') + ' to cart">Add to cart</button>') +
       '</div></li>';
   }
   function pick(list, make, cat) {
@@ -76,6 +89,6 @@ var VS = (function () {
     for (i = 0; i < r.length; i++) { q = pick(list, p.m[0], r[i][0]); if (q) return { p: q, off: r[i][1] }; }
     return null;
   }
-  return { flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, variantColors: variantColors, card: card, pick: pick, setRoot: function (r, v) { root = r; if (v) ver = v; } };
+  return { index: index, uniq: uniq, siblings: siblings, flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, card: card, pick: pick, setRoot: function (r, v) { root = r; if (v) ver = v; } };
 })();
 if (typeof module !== 'undefined') module.exports = VS;

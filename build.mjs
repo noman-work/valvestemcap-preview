@@ -14,6 +14,12 @@ const slim = products.map(p => ({
   ...(p.m.some(m => (makes.find(x => x.s === m) || {}).n === p.fit) ? { exact: 1 } : {}),
   ...(p.attrs.length ? { a: p.attrs, v: p.vars.map(v => [p.attrs.map(a => v.a[a.n]), v.p, v.r, v.i || p.card, p.c === 'bundles' ? 'b' : p.vk[v.i] || 'x', v.id]) } : {})
 }));
+// the same part sold as separate products per color: give them 1 group, so lists show 1 card with a color choice
+const CW = /\b(black|red|silver|orange)\b/gi, groups = {};
+for (const p of slim) if (!p.a && (p.c === 'keys' || p.c === 'bolts') && p.col.length === 1) { const k = p.c + '|' + p.f.replace(/-(black|silver|color)$/, '') + '|' + p.t.toLowerCase().replace(CW, '').replace(/\s+/g, ' ').trim(); (groups[k] = groups[k] || []).push(p); }
+for (const l of Object.values(groups)) if (l.length > 1 && new Set(l.map(p => p.col[0])).size === l.length) for (const p of l) p.g = l[0].id;
+VS.index(slim);
+for (const m of makes) m.count = VS.uniq(slim.filter(p => p.m.includes(m.s))).length;
 for (const p of slim) if (p.c === "bundles" && p.v) for (const v of p.v) v[3] = p.i;
 
 fs.rmSync(OUT, { recursive: true, force: true });

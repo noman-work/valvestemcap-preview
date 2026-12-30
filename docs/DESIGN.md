@@ -1,7 +1,9 @@
 # Design rules
 
-## The idea: your badge, part by part
-Draft 2. The first screen asks "What do you drive?" and shows the 8 part types in place on a car. Tap a part: the photo shows where it goes, and the matching part for your make can go in the cart from there. The make is saved and comes first on every page. (Draft 1 used a turning cap. It was dropped because the tirevalvecap preview has the same idea.)
+## The idea: brand, part, color
+Draft 3, after the owner asked for simple browsing with filters first (McMaster-Carr) and choices on the product card (Gymshark). The home page asks for a brand and a part. Every list has the parts as picture tiles on top and Brand, Color and Price beside it (a sticky bar on phones). Brand shows the 8 biggest first, with a search and "Show all".
+
+The same part in another color is 1 card with a color choice, even where the shop has 2 products. `build.mjs` finds these pairs by name (`p.g`). Counts are counts of cards.
 
 ## Selling rules
 - Every screen has 1 clear next step in red.
@@ -27,8 +29,9 @@ Archivo, one file, stored in the project. Headings are wide and bold to go with 
 Buttons 5 px corners, fields 3 px, photo tiles 4 px, search and make button round. No shadows. The ridged edge of a valve cap appears on the make button and on top of the footer only.
 
 ## Photos
+Made from the shop's full-size originals (`tools/fetch_originals.py`, then `cutout.swift`, then `build_images.py`). Tiles are `#F2F4F5`, the product fills them, and nothing sits on top except the heart.
 - `k-b`: white background, blended into the tile.
-- `k-c`: cut out.
+- `k-c`: cut out, with a soft shadow.
 - `k-x`: full photo.
 
 ## Words

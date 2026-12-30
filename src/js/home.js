@@ -1,31 +1,29 @@
-/* Home: pick a make, tap a part, see it in place and buy it. Then the set builder and the best sellers. */
+/* Home: choose a brand and a part, see how many match, go there. Then the brand search and the set builder. */
 (function () {
-  var A = APP, $ = A.$, $$ = A.$$, DEF = 'porsche', make = DEF, cat = 'caps';
-  var stage = $('[data-stage]'), sel = $('[data-make-select]');
+  var A = APP, $ = A.$, $$ = A.$$, DEF = 'porsche', make = DEF, mine = null;
+  var sm = $('[data-make-select]'), sp = $('[data-part-select]'), go = $('[data-hero-go]');
   function nm() { return A.makeBy[make].n; }
-  function tabs() {
-    $$('[data-spot]').forEach(function (b) {
-      var c = b.dataset.spot, p = VS.pick(PRODUCTS, make, c), any = p || VS.pick(PRODUCTS, null, c), im = $('img', b);
-      b.setAttribute('aria-pressed', c === cat); b.classList.toggle('none', !p);
-      im.src = VS.img(any.i); im.className = 'k-' + any.k; $('.spot-p', b).textContent = p ? VS.money(p.p) : 'Other makes';
+  function finder() {
+    var c = sp.value, n = VS.uniq(PRODUCTS.filter(function (p) { return (!mine || p.m.indexOf(mine) > -1) && (c ? p.c === c : mine || p.c !== 'bundles'); })).length, what = c ? VS.CATS[c].nav.toLowerCase() : n === 1 ? 'part' : 'parts';
+    go.href = mine ? VS.url('product-tag/' + mine, c ? '?type=' + c : '') : VS.url(c ? 'product-category/' + VS.CATS[c].s : 'shop');
+    go.textContent = n ? 'Show ' + n + ' ' + (mine ? A.makeBy[mine].n + ' ' : '') + what : 'No ' + A.makeBy[mine].n + ' ' + what + ': see all parts';
+    if (!n) go.href = VS.url('product-tag/' + mine);
+  }
+  function tiles() {
+    $$('[data-spot]').forEach(function (a) {
+      var c = a.dataset.spot, p = mine && VS.pick(PRODUCTS, mine, c), any = p || VS.pick(PRODUCTS, DEF, c), im = $('img', a), l = VS.uniq(PRODUCTS.filter(function (x) { return x.c === c && (!p || x.m.indexOf(mine) > -1); }));
+      im.src = VS.img(any.i); im.className = 'k-' + any.k; a.href = p ? VS.url('product-tag/' + mine, '?type=' + c) : VS.url('product-category/' + VS.CATS[c].s);
+      $('.spot-p', a).textContent = p ? l.length + ' for ' + A.makeBy[mine].n : l.length + (l.length === 1 ? ' design' : ' designs');
     });
   }
-  function panel() {
-    var p = VS.pick(PRODUCTS, make, cat), c = VS.CATS[cat], box = $('[data-stage-buy]');
-    $$('.stage-pic img').forEach(function (i) { i.classList.toggle('on', i.dataset.pic === cat); });
-    $('[data-stage-where]').textContent = stage.dataset[cat];
-    if (!p) { box.innerHTML = '<div class="sb-txt"><h2>No ' + c.n.toLowerCase() + ' for ' + VS.esc(nm()) + '</h2><p>We have them for other makes.</p></div><a class="btn" href="' + VS.url('product-category/' + c.s) + '">See them all</a>'; return; }
-    box.innerHTML = '<a class="sb-pic k-' + p.k + '" href="' + VS.url('product/' + p.s) + '" tabindex="-1" aria-hidden="true"><img src="' + VS.img(p.i) + '" alt="" width="120" height="120"></a><div class="sb-txt"><h2><a href="' + VS.url('product/' + p.s) + '">' + VS.esc(p.t) + '</a></h2><p class="price">' + VS.priceHtml(p) + (p.pop && p.pop < 21 ? ' <span class="sb-best">Best seller</span>' : '') + '</p></div>' +
-      (p.v ? '<a class="btn" href="' + VS.url('product/' + p.s) + '">Choose options</a>' : '<button type="button" class="btn" data-add="' + p.id + '">Add to cart</button>');
-  }
-  function all() {
-    tabs(); panel(); sel.value = make; var m = A.makeBy[make], go = $('[data-hero-go]');
-    go.href = VS.url('product-tag/' + make); go.textContent = m.k === 1 ? 'Show the ' + m.n + ' part' : 'Show all ' + m.k + ' ' + m.n + ' parts';
-    $$('[data-quick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.quick === make); });
-  }
-  sel.addEventListener('change', function () { if (sel.value) A.setMake(sel.value); });
-  $$('[data-quick]').forEach(function (b) { b.addEventListener('click', function () { A.setMake(b.dataset.quick); }); });
-  $$('[data-spot]').forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.spot; tabs(); panel(); }); });
+  sm.addEventListener('change', function () { A.setMake(sm.value); }); sp.addEventListener('change', finder);
+
+  /* find a brand by name */
+  var bf = $('[data-brand-find]'), out = $('[data-brand-out]');
+  bf.addEventListener('input', function () {
+    var q = bf.value.trim().toLowerCase(), l = q ? MAKES.filter(function (m) { return m.n.toLowerCase().indexOf(q) > -1; }) : []; $('[data-brand-all]').hidden = !!q; out.hidden = !q;
+    out.innerHTML = l.length ? '<ul class="make-top">' + l.map(function (m) { return '<li><a href="' + VS.url('product-tag/' + m.s) + '"><strong>' + VS.esc(m.n) + '</strong><span>' + m.k + (m.k === 1 ? ' part' : ' parts') + '</span></a></li>'; }).join('') + '</ul>' : '<p>No brand with that name. Check the spelling, or <a href="' + VS.url('contact-us') + '">ask us</a>.</p>';
+  });
 
   /* set builder */
   var SETS = { 'caps,frames': ['bundle-license-plate-frame-valve-caps', 15], 'frames,bolts': ['bundle-license-plate-frame-bolts', 15], 'keys,frames': ['bundle-license-plate-frame-keychain', 15], 'caps,keys,frames': ['bundle-frame-valve-caps-keychain', 15], 'caps,frames,bolts': ['bundle-frame-valve-caps-bolts', 15], 'keys,frames,bolts': ['bundle-frame-keychain-bolts', 15], 'caps,keys': ['bundle-valve-cap-keychain', 10] }, cur = null;
@@ -40,5 +38,5 @@
   }
   $$('.mix-opts input').forEach(function (i) { i.addEventListener('change', mix); });
   $('[data-mix-out]').addEventListener('click', function (e) { if (e.target.closest('[data-mix-add]') && cur) A.add(cur.items, 1, cur.off, cur.name); });
-  A.on(function (st) { make = st.make || DEF; all(); mix(); });
+  A.on(function (st) { mine = st.make; make = mine || DEF; sm.value = mine || ''; finder(); tiles(); mix(); });
 })();

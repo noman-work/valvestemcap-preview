@@ -20,8 +20,11 @@
   f.addEventListener('change', function (e) { var t = e.target; if (t.name && /^o\d/.test(t.name)) { sel[+t.name.slice(1)] = t.value; upd(true); } if (t.dataset.opt) { sel[+t.dataset.opt] = t.value; upd(true); } });
   /* quantity and style start on the first choice; people choose the color and make */
   (p.a || []).forEach(function (a, i) { if (a.n === 'Quantity' || a.n === 'Style' && p.c === 'hangers') { sel[i] = a.o[0]; $$('[name="o' + i + '"]')[0].checked = true; } });
+  /* the choice made on the card comes along in the link */
+  var pre = p.a && p.a.length === 1 && p.v[+new URLSearchParams(location.search).get('o')], had = /[?&]o=\d/.test(location.search) && pre;
+  if (had) { sel[0] = pre[0][0]; $$('[name="o0"]').forEach(function (r) { r.checked = r.value === sel[0]; }); }
   A.on(function (st) { (p.a || []).forEach(function (a, i) { if (a.n === 'Make' && !sel[i] && st.make) { var n = A.makeBy[st.make].n; if (a.o.indexOf(n) > -1) { sel[i] = n; $('[data-opt="' + i + '"]').value = n; } } }); });
-  if (p.a) upd(false); else set();
+  if (p.a) upd(!!had); else set();
   document.addEventListener('click', function (e) { if (!e.target.closest('[data-set-add]')) return; if (p.a && !done()) { f.requestSubmit(); f.scrollIntoView({ block: 'center' }); return; } var o = A.offer(cur()); A.add(o.items, 1, o.off, o.name); });
   /* phone: keep the buy button in reach once the main one is off screen */
   var bar = $('[data-buybar]'), mainBtn = $('.grow', f); if (bar && window.IntersectionObserver) { new IntersectionObserver(function (es) { var r = es[0]; bar.classList.toggle('show', !r.isIntersecting); }).observe(mainBtn); $('button', bar).addEventListener('click', function () { f.requestSubmit(); if (p.a && !done()) f.scrollIntoView({ block: 'center' }); }); }
