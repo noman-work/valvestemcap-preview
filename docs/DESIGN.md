@@ -1,7 +1,7 @@
 # Design rules
 
 ## The idea: brand, part, color
-Draft 3, after the owner asked for simple browsing with filters first (McMaster-Carr) and choices on the product card (Gymshark). The home page asks for a brand and a part. Every list has the parts as picture tiles on top and Brand, Color and Price beside it (a sticky bar on phones). Brand shows the 8 biggest first, with a search and "Show all".
+Draft 3, after the owner asked for simple browsing with filters first and choices on the product card. The home page asks for a brand and a part. Every list has the parts as picture tiles on top and Brand, Color and Price beside it (a sticky bar on phones). Brand shows the 8 biggest first, with a search and "Show all".
 
 The same part in another color is 1 card with a color choice, even where the shop has 2 products. `build.mjs` finds these pairs by name (`p.g`). Counts are counts of cards.
 

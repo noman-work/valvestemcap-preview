@@ -126,6 +126,7 @@ const QA = () => [
   ['Can I send it back?', `<p>Yes, within 30 days, if it is new and unused. Sale items cannot be refunded. See the <a href="${u('return-and-refund-policy')}">return policy</a>.</p>`],
   ['Do I need an account?', '<p>No. Add parts to your cart and check out with your email and address.</p>']];
 const qaHtml = () => QA().map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary>${a}</details>`).join('');
+const mixed = l => { const n = {}; return l.filter(p => (n[p.m[0]] = (n[p.m[0]] || 0) + 1) < 3); };
 function home() {
   const all = items(), nMakes = X.makes.length, P = id => X.slim.find(p => p.id === id), sale = saleList();
   const best = X.slim.filter(p => p.pop).sort((a, b) => a.pop - b.pop);
@@ -142,8 +143,15 @@ function home() {
       <label class="field"><span>Part</span><select data-part-select><option value="">All parts</option>${VS.RANGE.map(k => `<option value="${k}">${VS.CATS[k].nav}</option>`).join('')}</select></label>
       <a class="btn big" data-hero-go href="${u('shop')}">Show ${U(all).length} parts</a></div>
   </div>
-  <img class="hero-pic" src="${pic('valve.webp')}" alt="Metal valve cap with a badge, screwed onto a wheel" width="800" height="600">
+  <div class="hero-pics"><img src="${pic('valve.webp')}" alt="Metal valve cap with a badge, screwed onto a wheel" width="800" height="800"><img src="${pic('keys-side.webp')}" alt="Carbon fiber keychain hanging next to a car key" width="790" height="815"><img src="${pic('plates.webp')}" alt="3 carbon fiber plate frames with brand logos" width="798" height="732"></div>
 </div></section>
+
+<section class="why" aria-label="Why buy here"><ul class="wrap">
+  <li>${tick}<span><strong>Free shipping</strong> No minimum order</span></li>
+  <li>${tick}<span><strong>Handled in 0 to 1 business days</strong> Tracking by email</span></li>
+  <li>${tick}<span><strong>30 days to return</strong> New and unused items, not sale items</span></li>
+  <li>${tick}<span><strong>Card or PayPal</strong> No account needed</span></li>
+</ul></section>
 
 <section class="wrap parts-sec" aria-labelledby="h-parts"><h2 id="h-parts">Shop by part</h2>
   <ul class="spots">${VS.RANGE.map(c => { const p = VS.pick(X.slim, DEF, c); return `<li><a href="${catUrl(c)}" data-spot="${c}"><span class="spot-pic"><img class="k-${p.k}" src="${VS.img(p.i)}" alt="" width="360" height="360"></span><strong>${VS.CATS[c].nav}</strong><span class="spot-p">${cnt(U(byCat(c)).length, 'design')}</span></a></li>`; }).join('')}</ul>
@@ -161,7 +169,11 @@ function home() {
 
 <section class="wrap best" aria-labelledby="h-best">
   <div class="sec-head"><h2 id="h-best">Best sellers</h2><a href="${u('shop')}">Shop all ${U(all).length} parts</a></div>
-  <ul class="cards">${U(best).slice(0, 8).map(p => VS.card(p)).join('')}</ul>
+  <ul class="cards">${mixed(U(best)).slice(0, 8).map(p => VS.card(p)).join('')}</ul>
+</section>
+
+<section class="wrap incar" aria-labelledby="h-incar"><h2 id="h-incar">See them up close</h2>
+  <ul>${[['fresh', 'vent.webp', 'Air fresheners on the air vents'], ['clips', 'visor.webp', 'Sunglasses holder on the sun visor'], ['hangers', 'hanger.webp', 'Headrest hanger with a metal hook'], ['ashtrays', 'ashtray.webp', 'Brown LED ashtray on a glass table']].map(([c, f, t]) => `<li><a href="${catUrl(c)}"><img src="${pic(f)}" alt="${t}" width="800" height="800" loading="lazy"><span><strong>${VS.CATS[c].nav}</strong><span>from ${VS.money(from(byCat(c)))}</span></span></a></li>`).join('')}</ul>
 </section>
 
 <section class="mix" aria-labelledby="h-mix" data-mix>
@@ -179,12 +191,7 @@ function home() {
   <ul class="cards rail">${sale.slice(0, 10).map(p => VS.card(p)).join('')}</ul>
 </section>
 
-<section class="why" aria-label="Why buy here"><ul class="wrap">
-  <li>${tick}<span><strong>Free shipping</strong> No minimum order</span></li>
-  <li>${tick}<span><strong>Handled in 0 to 1 business days</strong> Tracking by email</span></li>
-  <li>${tick}<span><strong>30 days to return</strong> New and unused items, not sale items</span></li>
-  <li>${tick}<span><strong>Card or PayPal</strong> No account needed</span></li>
-</ul></section>
+
 
 <section class="ask"><div class="wrap ask-grid"><div><h2>Questions before you buy</h2><p>Not sure about a part? Send us your make, model and year. We reply within 24 hours on business days.</p><p><a class="btn ghost" href="${u('contact-us')}">Ask the shop</a></p></div><div class="prose">${qaHtml()}</div></div></section>`;
 }
@@ -198,10 +205,12 @@ const CATTXT = {
   hangers: 'Hooks that hang from the headrest and hold bags and shopping. Choose 1 or 2 hooks, in black or grey.', fresh: 'Magnetic vent clips in 4 colors. Each comes with 3 scented refills.',
   badges: 'Emblem sets for the hood, trunk, steering wheel and wheel centers.', belt: 'Soft pads for the shoulder part of the seat belt, sold in pairs.', stickers: 'Vinyl stickers for your car.', bundles: 'Ready-made sets at one price. Choose your make and add the set to your cart.'
 };
+const HEADPIC = { caps: 'valve.webp', keys: 'keys-side.webp', frames: 'plates.webp', bolts: 'bolts.webp', clips: 'visor.webp', fresh: 'vent.webp', ashtrays: 'ashtray.webp', hangers: 'hanger.webp', belt: 'belt.webp', badges: 'emblem.webp' };
 function listing({ h1, text, list, scope, trail, extra = '', after = '', count }) {
   list = U(list.slice().sort((a, b) => (a.pop || 99) - (b.pop || 99) || b.id - a.id));
   const bm = scope.m && !scope.q && X.makes.find(m => m.s === scope.m);
-  return `<div class="wrap list-head">${crumbs(trail)}<h1>${e(h1)}</h1>${text ? `<p>${text}</p>` : ''}</div>${extra}
+  const hp = HEADPIC[scope.c];
+  return `${hp ? `<div class="wrap">${crumbs(trail)}<div class="cat-head"><div><h1>${e(h1)}</h1><p>${text}</p></div><img src="${pic(hp)}" alt="" width="800" height="800"></div></div>` : `<div class="wrap list-head">${crumbs(trail)}<h1>${e(h1)}</h1>${text ? `<p>${text}</p>` : ''}</div>`}${extra}
 <div class="wrap list-grid" data-list='${JSON.stringify(scope)}'>
   <aside class="filters" id="filters" aria-label="Filters"><div class="filters-in" data-filters></div></aside>
   <div class="results">
@@ -237,10 +246,10 @@ function product(p) {
   const gal = p.img.length ? p.img : [p.card];
   const mk = p.m[0], mn = mk && X.makes.find(m => m.s === mk).n;
   const set = mk ? VS.RANGE.filter(c => c !== p.c).map(c => VS.pick(X.slim, mk, c)).filter(Boolean) : [];
-  const like = U(X.slim.filter(x => x.c === p.c && x.id !== p.id && !(s.g && x.g === s.g) && x.f === p.f).sort((a, b) => (b.m[0] === mk) - (a.m[0] === mk) || Math.abs(a.id - p.id) - Math.abs(b.id - p.id))).slice(0, 5);
+  const like = U(X.slim.filter(x => x.c === p.c && x.id !== p.id && !(s.g && x.g === s.g) && x.f === p.f).sort((a, b) => (b.m[0] === mk) - (a.m[0] === mk) || Math.abs(a.id - p.id) - Math.abs(b.id - p.id))).slice(0, 4);
   const opt = (a, i) => a.n === 'Color'
     ? `<fieldset class="opt"><legend>Color: <strong data-opt-name></strong></legend><div class="opt-row">${a.o.map(o => `<label class="opt-c" title="${e(o)}"><input type="radio" name="o${i}" value="${e(o)}"><span style="--c:${VS.swatchBg(o)}"></span><span class="vh">${e(o)}</span></label>`).join('')}</div></fieldset>`
-    : a.n === 'Make' ? `<label class="field opt"><span>Make</span><select data-opt="${i}"><option value="">Choose a make</option>${a.o.map(o => `<option>${e(o)}</option>`).join('')}</select></label>`
+    : a.n === 'Make' ? `<label class="field opt"><span>Brand</span><select data-opt="${i}"><option value="">Choose a brand</option>${a.o.map(o => `<option>${e(o)}</option>`).join('')}</select></label>`
       : `<fieldset class="opt"><legend>${e(a.n)}</legend><div class="opt-row">${a.o.map(o => `<label class="opt-t"><input type="radio" name="o${i}" value="${e(o)}"><span>${e(o.replace('1 Pcs', '1 frame').replace('2 Pcs', '2 frames').replace('1 pc', '1 piece').replace('2 pcs', '2 pieces'))}</span></label>`).join('')}</div></fieldset>`;
   return `<div class="wrap">${crumbs([[cat.n, 'product-category/' + cat.s], [p.t, '']])}</div>
 <div class="wrap pdp" data-pdp="${p.id}">
@@ -265,7 +274,7 @@ function product(p) {
 </div>
 <div class="buybar" data-buybar><p><span>${e(p.t)}</span><strong class="price" data-price>${VS.priceHtml(s)}</strong></p><button type="button" class="btn">${s.a ? 'Choose options' : 'Add to cart'}</button></div>
 ${set.length > 1 ? `<section class="match"><div class="wrap"><h2>Match it with the rest of the ${e(mn)} range</h2><ul>${set.map(x => `<li><a href="${u('product/' + x.s)}"><span class="slot-pic k-${x.k}"><img src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"></span><span>${VS.CATS[x.c].one}</span><span>${VS.money(x.p)}</span></a></li>`).join('')}</ul></div></section>` : ''}
-${like.length && p.c !== 'bundles' ? `<section class="wrap like"><h2>Same finish, other designs</h2><ul>${like.map(x => `<li><a href="${u('product/' + x.s)}"><img class="k-${x.k}" src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"><span>${e(x.t)}</span><strong>${VS.money(x.p)}</strong></a></li>`).join('')}</ul></section>` : ''}`;
+${like.length && p.c !== 'bundles' ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;
 }
 
 /* ---------- plain pages ---------- */
@@ -273,9 +282,10 @@ const doc = (h1, html, side = '') => `<div class="wrap doc">${crumbs([[h1, '']])
 const polSide = cur => `<aside class="doc-side"><h2>Other policies</h2><ul>${[['shipping-policy', 'Shipping'], ['return-and-refund-policy', 'Returns and refunds'], ['refund-policy', 'Refund policy'], ['billing-terms-conditions', 'Billing terms'], ['terms-of-service-2', 'Terms of service'], ['privacy-policy', 'Privacy']].map(([s, t]) => `<li><a href="${u(s)}"${s === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul><p>Need help? <a href="${u('contact-us')}">Contact us</a></p></aside>`;
 const fld = (l, n, o = {}) => `<label class="field ${o.cls || ''}"><span>${l}${o.opt ? ' (optional)' : ''}</span>${o.area ? `<textarea name="${n}" rows="6"${o.opt ? '' : ' required'}></textarea>` : `<input name="${n}" type="${o.type || 'text'}"${o.ac ? ` autocomplete="${o.ac}"` : ''}${o.opt ? '' : ' required'}>`}</label>`;
 
+const setFrom = c => { const seen = {}; return Math.round(c[1].reduce((t, k) => { const l = byCat(k).map(p => p.p).sort((a, b) => a - b); seen[k] = (seen[k] ?? -1) + 1; return t + l[seen[k]]; }, 0) * (100 - c[2]) / 100); };
 function bundleDeals() {
   return `<div class="wrap list-head">${crumbs([['Bundles', '']])}<h1>Matching sets: 10 to 15% off</h1><p>Choose a set, then pick the exact item for each part. The discount shows in your cart.</p></div>
-  <div class="wrap bundles">${[15, 10].map(d => `<section><h2>${d}% off</h2><ul class="b-${d}">${COMBOS.filter(c => c[2] === d).map(c => `<li><a href="${u(c[0])}"><span class="slot-pic k-b"><img src="${VS.img('b' + BUNDLE_IMG[c[1].join()], d === 15)}" alt="" width="360" height="360" loading="lazy"></span><span>${comboName(c[1])}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`;
+  <div class="wrap bundles">${[15, 10].map(d => `<section><h2>${d}% off</h2><ul class="b-${d}">${COMBOS.filter(c => c[2] === d).map(c => `<li><a href="${u(c[0])}"><span class="slot-pic k-b"><img src="${VS.img('b' + BUNDLE_IMG[c[1].join()], d === 15)}" alt="" width="360" height="360" loading="lazy"></span><span>${comboName(c[1])}</span><span class="b-from">from ${VS.money(setFrom(c))}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`;
 }
 function bundlePage(c) {
   return `<div class="wrap list-head">${crumbs([['Bundles', 'bundle-deals'], [comboName(c[1]), '']])}<h1>${comboName(c[1])}, ${c[2]}% off</h1><p>We picked matching items to start with. Change any of them.</p></div>
