@@ -38,5 +38,5 @@ Made from the shop's full-size originals (`tools/fetch_originals.py`, then `cuto
 Short, plain sentences and US spelling. Buttons say what happens. No claims that the live site cannot support.
 
 ## Motion
-Hover (mouse only): a color slides in from the left and leaves on the right (buttons, brand boxes, choices), product tiles fill light grey from below, menu lines draw in red. Large photos zoom 4%. Nothing lifts and nothing gets a shadow. The photo change, and panels (menu, cart, make, filters) that slide in for 0.42 s and out for 0.26 s. They can be swiped away. Off when the visitor asks for reduced motion.
+Hover (mouse only): a color slides in from the left and leaves on the right (buttons, brand boxes, choices), product tiles fill light grey from below, menu lines draw in red. Text links and questions draw a red line. Large photos zoom 2%. All of it takes 0.34 s or less (photos 0.5 s), on every link, button and card. Nothing lifts and nothing gets a shadow. The photo change, and panels (menu, cart, make, filters) that slide in for 0.42 s and out for 0.26 s. They can be swiped away. Off when the visitor asks for reduced motion.
 
