@@ -88,6 +88,21 @@ var VS = (function () {
     for (i = 0; i < r.length; i++) { q = pick(list, p.m[0], r[i][0]); if (q) return { p: q, off: r[i][1] }; }
     return two;
   }
-  return { index: index, uniq: uniq, siblings: siblings, flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, card: card, pick: pick, setRoot: function (r, v) { root = r; if (v) ver = v; } };
+  /* every deal for one item, same rules as the shop's old bundles: 2 of the same or caps + keychain 10%, any mix with a plate frame 15% */
+  var DEALS = {
+    caps: [['caps'], ['keys'], ['frames'], ['frames', 'keys'], ['frames', 'bolts']],
+    keys: [['keys'], ['caps'], ['frames'], ['frames', 'caps'], ['frames', 'bolts']],
+    frames: [['caps'], ['keys'], ['bolts'], ['caps', 'keys'], ['caps', 'bolts'], ['keys', 'bolts']],
+    bolts: [['frames'], ['frames', 'caps'], ['frames', 'keys']],
+    clips: [['clips']], ashtrays: [['ashtrays']], fresh: [['fresh']]
+  };
+  function deals(list, p) {
+    if (p.f === 'refill') return [];
+    return (DEALS[p.c] || []).map(function (d) {
+      var same = d[0] === p.c, ps = same ? [p] : d.map(function (c) { return p.m[0] ? pick(list, p.m[0], c) : null; });
+      return ps.every(Boolean) ? { ps: ps, same: same, off: p.c === 'frames' || d.indexOf('frames') > -1 ? 15 : 10 } : null;
+    }).filter(Boolean);
+  }
+  return { deals: deals, index: index, uniq: uniq, siblings: siblings, flag: flag, partner: partner, CATS: CATS, RANGE: RANGE, FIN: FIN, HEX: HEX, esc: esc, money: money, url: url, img: img, priceHtml: priceHtml, colorOf: colorOf, swatchBg: swatchBg, card: card, pick: pick, setRoot: function (r, v) { root = r; if (v) ver = v; } };
 })();
 if (typeof module !== 'undefined') module.exports = VS;

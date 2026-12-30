@@ -115,7 +115,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink);width:19px;height
 .buy-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:14px}.buy-price .price.big{margin:0}.saving{font-weight:600;color:var(--ok)}.saving:empty{display:none}.buy-price .best-tag{margin:0}
 .ticks{margin:18px 0 22px;display:grid;gap:8px}
 .set-box{background:var(--alu);border-radius:4px;padding:18px 20px;margin-bottom:26px}.set-box h2{font-size:20px;letter-spacing:0;margin-bottom:12px}
-.set-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}.set-row .line-pic{width:78px;flex:none;background:#fff}.set-row p{margin:0;font-size:16px;line-height:1.4}.set-row strong{font-size:20px}.plus{font-size:22px;font-weight:600}
 .spec-h{font-size:20px;margin-bottom:8px;letter-spacing:0}
 .buybar{display:none}
 .upsell{display:grid;grid-template-columns:72px 1fr;gap:10px 14px;align-items:center;background:var(--alu);border-radius:4px;padding:14px;margin:16px 0}.upsell p{margin:0;font-size:16px;line-height:1.4}.upsell .btn{grid-column:1/-1}.upsell .line-pic{grid-row:auto;background:#fff}
@@ -378,6 +377,17 @@ a.opt-t{display:flex;align-items:center;gap:9px;padding:10px 18px;border:1.5px s
 .match{background:#fff;border-top:1px solid var(--line)}
 .pdp{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.gal{max-width:540px}
 
+/* deals on the product page */
+.set-box legend{font-size:21px;font-weight:700;font-stretch:108%;line-height:1.15;margin-bottom:12px}
+.deals{display:grid;gap:8px}
+.deal{display:grid;grid-template-columns:20px auto 1fr auto;gap:12px;align-items:center;padding:9px 14px 9px 12px;background:#fff;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+.deal:hover{border-color:#7d8890}.deal:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.deal:has(:focus-visible){outline:3px solid #1a63d8;outline-offset:2px}.deal input:focus-visible{outline:0}
+.deal.one{grid-template-columns:auto 1fr auto}.deal.one input{position:absolute;opacity:0}
+.deal-pics{display:flex;gap:4px;min-width:172px}.deal.one .deal-pics{min-width:0}.deal .line-pic{width:54px;border:0}
+.deal-txt{line-height:1.3;font-size:16px}.deal-txt strong,.deal-txt span{display:block;font-weight:600}.deal-txt span{color:var(--ok);font-size:15px;font-weight:500}
+.deal-price{text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}.deal-price strong{display:block;font-size:18px}.deal-price s{font-size:15px}
+.set-box .btn{margin-top:12px;width:100%}
+
 /* tablet */
 @media(max-width:1120px){
   .best .cards,.like .cards{grid-template-columns:repeat(4,1fr)}.like .card:nth-child(5),.best .card:nth-child(n+9){display:none}
@@ -421,6 +431,7 @@ a.opt-t{display:flex;align-items:center;gap:9px;padding:10px 18px;border:1.5px s
   .acc-tiles{grid-template-columns:1fr}.acc-tiles section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:14px 16px}.acc-tiles h2{grid-column:1;margin:0}.acc-big{grid-column:1;margin:0;font-size:19px}.acc-tiles .btn{grid-column:2;grid-row:1/3}
   .flag{display:block;margin:2px 0 0}
   .sort span{display:none}.sort select{max-width:178px}
+  .set-box{padding:16px 12px}.deal,.deal.one{grid-template-columns:20px 1fr auto;gap:4px 10px;padding:10px}.deal.one{grid-template-columns:1fr auto}.deal-pics{grid-column:2;grid-row:2;min-width:0}.deal.one .deal-pics{grid-column:1}.deal .line-pic{width:44px}.deal input{grid-row:1/3}.deal-txt{grid-column:2;grid-row:1;font-size:15px}.deal.one .deal-txt{grid-column:1}.deal-price{grid-column:3;grid-row:1/3}.deal.one .deal-price{grid-column:2}
   .hero-pics{height:220px;gap:6px}.hero-pick{gap:10px}.hero-pick select{min-height:50px;font-size:16px;padding-inline:10px 30px}.brand-find{flex-basis:100%}.incar ul{gap:18px 10px}.incar a>span{display:block;font-size:15px}.incar strong{display:block}.make-top li:nth-child(n+11){display:none}[data-brand-out] .make-top li{display:block}.cat-head>div{padding:16px}.cat-head p{font-size:15px;line-height:1.4}.cat-head img{height:100%;min-height:130px;max-height:210px}.crumbs ol{flex-wrap:nowrap}.crumbs li{white-space:nowrap}.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis}.why li>span{font-size:14px}
   .cards{grid-template-columns:1fr 1fr;gap:28px 10px}.cells button{min-width:40px;flex-basis:40px;font-size:14px;gap:6px;padding:0 3px}.cells i{width:17px;height:17px}
   .spots{gap:16px 8px}.spots a{font-size:13px}.type-strip a{width:98px;font-size:14px}.type-strip .slot-pic{width:58px} .card h3{font-size:15px}.card .price{font-size:15px}

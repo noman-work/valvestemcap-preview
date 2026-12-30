@@ -9,7 +9,7 @@ The same part in another color is 1 card with a color choice, even where the sho
 - Every screen has 1 clear next step in red.
 - Show price, what is in the pack and free shipping close to the button.
 - "Best seller" comes only from the shop's own sales order (`src/data/popular.json`). Savings come only from live prices.
-- No bundle pages: the owner asked to drop them. Instead every product page and the cart show 1 offer ("Buy 2 and pay 10% less", or the matching frame at 15% off).
+- No bundle pages: the owner asked to drop them. Instead product pages list the deals for that item under the buy button (2 of the same, or with matching parts), and the cart shows 1. Percentages are the shop's own old bundle rules: 15% with a plate frame, 10% without.
 - No countdowns, fake stock warnings or fake reviews.
 
 ## Color

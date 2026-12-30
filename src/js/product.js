@@ -12,11 +12,17 @@
     $('[data-err]').textContent = ''; set();
   }
   function cur() { return A.item(p, p.a ? found()[0] : null); }
-  /* set offer under the button */
+  /* deals under the button: pick 1, add it with 1 tap */
+  var deal = 0;
   function set() {
-    var b = $('[data-set]'); if (!b) return; var o = A.offer(cur()); if (!o) { b.hidden = true; return; }
-    b.innerHTML = '<h2>' + (o.same ? 'Buy 2 and pay ' + o.off + '% less' : 'Add the matching ' + VS.CATS[o.p.c].one.toLowerCase() + ', save ' + o.off + '%') + '</h2><div class="set-row">' + o.items.map(function (i) { return '<span class="line-pic k-' + i.k + '"><img src="' + VS.img(i.img) + '" alt="" width="84" height="84"></span>'; }).join('<span class="plus" aria-hidden="true">+</span>') + '<p>' + (o.same ? 'Both items' : VS.esc(o.p.t)) + '<br><strong>' + VS.money(o.now) + '</strong> <s>' + VS.money(o.full) + '</s> for both</p></div><button type="button" class="btn dark" data-set-add>Add both to cart</button>';
+    var b = $('[data-set]'); if (!b) return; var l = A.offers(cur()); b.hidden = !l.length; if (!l.length) return; if (deal >= l.length) deal = 0;
+    var one = l.length === 1, foc = b.contains(document.activeElement) && document.activeElement.name === 'deal';
+    b.innerHTML = '<fieldset><legend>' + (one ? 'Buy 2 and pay ' + l[0].off + '% less' : 'Buy together and save') + '</legend><div class="deals">' + l.map(function (o, i) {
+      return '<label class="deal' + (one ? ' one' : '') + '"><input type="radio" name="deal" value="' + i + '"' + (i === deal ? ' checked' : '') + '><span class="deal-pics">' + o.items.map(function (x) { return '<span class="line-pic k-' + x.k + '"><img src="' + VS.img(x.img) + '" alt="" width="64" height="64"></span>'; }).join('') + '</span><span class="deal-txt"><strong>' + VS.esc(o.name) + '</strong><span>' + o.off + '% off, save ' + VS.money(o.full - o.now) + '</span></span><span class="deal-price"><strong>' + VS.money(o.now) + '</strong><s><span class="vh">Old price </span>' + VS.money(o.full) + '</s></span></label>';
+    }).join('') + '</div></fieldset><button type="button" class="btn dark" data-set-add>Add deal to cart, <span data-deal-p>' + VS.money(l[deal].now) + '</span></button>';
+    if (foc) $$('[name="deal"]', b)[deal].focus();
   }
+  document.addEventListener('change', function (e) { if (e.target.name === 'deal') { deal = +e.target.value; $('[data-deal-p]').textContent = VS.money(A.offers(cur())[deal].now); } });
   f.addEventListener('change', function (e) { var t = e.target; if (t.name && /^o\d/.test(t.name)) { sel[+t.name.slice(1)] = t.value; upd(true); } if (t.dataset.opt) { sel[+t.dataset.opt] = t.value; upd(true); } });
   /* quantity and style start on the first choice; people choose the color and make */
   (p.a || []).forEach(function (a, i) { if (a.n === 'Quantity' || a.n === 'Style' && p.c === 'hangers') { sel[i] = a.o[0]; $$('[name="o' + i + '"]')[0].checked = true; } });
@@ -25,7 +31,7 @@
   if (had) { sel[0] = pre[0][0]; $$('[name="o0"]').forEach(function (r) { r.checked = r.value === sel[0]; }); }
   A.on(function (st) { (p.a || []).forEach(function (a, i) { if (a.n === 'Make' && !sel[i] && st.make) { var n = A.makeBy[st.make].n; if (a.o.indexOf(n) > -1) { sel[i] = n; $('[data-opt="' + i + '"]').value = n; } } }); });
   if (p.a) upd(!!had); else set();
-  document.addEventListener('click', function (e) { if (!e.target.closest('[data-set-add]')) return; if (p.a && !done()) { f.requestSubmit(); f.scrollIntoView({ block: 'center' }); return; } var o = A.offer(cur()); A.add(o.items, 1, o.off, o.name); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('[data-set-add]')) return; if (p.a && !done()) { f.requestSubmit(); f.scrollIntoView({ block: 'center' }); return; } var o = A.offers(cur())[deal]; A.add(o.items, 1, o.off, o.name); });
   /* phone: keep the buy button in reach once the main one is off screen */
   var bar = $('[data-buybar]'), mainBtn = $('.grow', f); if (bar && window.IntersectionObserver) { new IntersectionObserver(function (es) { var r = es[0]; bar.classList.toggle('show', !r.isIntersecting); }).observe(mainBtn); $('button', bar).addEventListener('click', function () { f.requestSubmit(); if (p.a && !done()) f.scrollIntoView({ block: 'center' }); }); }
   var q = f.elements.qty; $$('[data-q]', f).forEach(function (b) { b.addEventListener('click', function () { q.value = Math.max(1, Math.min(99, (+q.value || 1) + +b.dataset.q)); }); });
