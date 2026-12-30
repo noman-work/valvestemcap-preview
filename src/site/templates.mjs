@@ -136,7 +136,7 @@ function home() {
       <label class="field"><span>Part</span><select data-part-select><option value="">All parts</option>${VS.RANGE.map(k => `<option value="${k}">${VS.CATS[k].nav}</option>`).join('')}</select></label>
       <a class="btn big" data-hero-go href="${u('shop')}">Show ${U(all).length} parts</a></div>
   </div>
-  <div class="hero-pics"><img src="${pic('valve.webp')}" alt="Metal valve cap with a badge, screwed onto a wheel" width="800" height="800"><img src="${pic('keys-side.webp')}" alt="Carbon fiber keychain hanging next to a car key" width="790" height="815"><img src="${pic('plates.webp')}" alt="3 carbon fiber plate frames with brand logos" width="798" height="732"></div>
+  <div class="hero-pics"><div><img src="${pic('valve.webp')}" alt="Metal valve cap with a badge, screwed onto a wheel" width="800" height="800"></div><div><img src="${pic('keys-side.webp')}" alt="Carbon fiber keychain hanging next to a car key" width="790" height="815"></div><div><img src="${pic('plates.webp')}" alt="3 carbon fiber plate frames with brand logos" width="798" height="732"></div></div>
 </div></section>
 
 <section class="why" aria-label="Why buy here"><ul class="wrap">
@@ -166,7 +166,7 @@ function home() {
 </section>
 
 <section class="wrap incar" aria-labelledby="h-incar"><h2 id="h-incar">See them up close</h2>
-  <ul>${[['fresh', 'vent.webp', 'Air fresheners on the air vents'], ['clips', 'visor.webp', 'Sunglasses holder on the sun visor'], ['hangers', 'hanger.webp', 'Headrest hanger with a metal hook'], ['ashtrays', 'ashtray.webp', 'Brown LED ashtray on a glass table']].map(([c, f, t]) => `<li><a href="${catUrl(c)}"><img src="${pic(f)}" alt="${t}" width="800" height="800" loading="lazy"><span><strong>${VS.CATS[c].nav}</strong><span>from ${VS.money(from(byCat(c)))}</span></span></a></li>`).join('')}</ul>
+  <ul>${[['fresh', 'vent.webp', 'Air fresheners on the air vents'], ['clips', 'visor.webp', 'Sunglasses holder on the sun visor'], ['hangers', 'hanger.webp', 'Headrest hanger with a metal hook'], ['ashtrays', 'ashtray.webp', 'Brown LED ashtray on a glass table']].map(([c, f, t]) => `<li><a href="${catUrl(c)}"><div><img src="${pic(f)}" alt="${t}" width="800" height="800" loading="lazy"></div><span><strong>${VS.CATS[c].nav}</strong><span>from ${VS.money(from(byCat(c)))}</span></span></a></li>`).join('')}</ul>
 </section>
 
 <section class="wrap sale-sec" aria-labelledby="h-sale">
@@ -256,6 +256,8 @@ function product(p) {
     ${mk ? `<p class="buy-links">More for <a href="${u('product-tag/' + mk)}">${e(mn)}</a></p>` : ''}
   </div>
 </div>
+<dialog class="sheet right" id="pickdeal" aria-label="Choose a design"><div class="sheet-head"><h2>Choose a design</h2><button type="button" class="icon-btn" data-close aria-label="Close">${ic.close}</button></div>
+  <label class="field"><span>Brand</span><select data-pk-brand><option value="">All brands</option></select></label><ul class="pk-list" data-pk-list></ul><button type="button" class="btn ghost" data-pk-more hidden>Show more</button></dialog>
 <div class="buybar" data-buybar><p><span>${e(p.t)}</span><strong class="price" data-price>${VS.priceHtml(s)}</strong></p><button type="button" class="btn">${s.a ? 'Choose options' : 'Add to cart'}</button></div>
 ${set.length > 1 ? `<section class="match"><div class="wrap"><h2>Match it with the rest of the ${e(mn)} range</h2><ul>${set.map(x => `<li><a href="${u('product/' + x.s)}"><span class="slot-pic k-${x.k}"><img src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"></span><span>${VS.CATS[x.c].one}</span><span>${VS.money(x.p)}</span></a></li>`).join('')}</ul></div></section>` : ''}
 ${like.length ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;

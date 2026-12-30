@@ -31,10 +31,11 @@
     return '<ul class="cart-lines">' + st.cart.map(function (l) { return lineHtml(l, small); }).join('') + '</ul>';
   }
   function lineHtml(l, small) {
-    var it = l.items[0], p = byId[it.id], e = VS.esc;
-    return '<li class="line" data-key="' + e(l.key) + '"><div class="line-pic k-' + it.k + '"><img src="' + VS.img(it.img) + '" alt="" width="84" height="84"></div><div>' +
+    var it = l.items[0], e = VS.esc, twins = l.items.length === 2 && l.items[0].id === l.items[1].id && l.items[0].vt === l.items[1].vt;
+    function pic(i) { return '<div class="line-pic k-' + i.k + '"><img src="' + VS.img(i.img) + '" alt="" width="84" height="84"></div>'; }
+    return '<li class="line" data-key="' + e(l.key) + '">' + (l.items.length > 1 ? '<div class="line-pics n' + l.items.length + '">' + l.items.map(pic).join('') + '</div>' : pic(it)) + '<div>' +
       (l.name ? '<p><strong>' + e(l.name) + '</strong>, ' + l.off + '% off</p>' : '') +
-      l.items.map(function (i) { var q = byId[i.id]; return '<p><a href="' + VS.url('product/' + q.s) + '">' + e(q.t) + '</a>' + (i.vt ? '<br><span class="v">' + e(i.vt) + '</span>' : '') + '</p>'; }).join('') +
+      (twins ? [it] : l.items).map(function (i) { var q = byId[i.id]; return '<p>' + (twins ? '2 × ' : '') + '<a href="' + VS.url('product/' + q.s) + '">' + e(q.t) + '</a>' + (i.vt ? '<br><span class="v">' + e(i.vt) + '</span>' : '') + '</p>'; }).join('') +
       '</div><p class="amt">' + (l.off ? '<s>' + VS.money(full(l) * l.qty) + '</s><br>' : '') + VS.money(unit(l) * l.qty) + (small ? '<br><span class="v">Qty ' + l.qty + '</span>' : '') + '</p>' +
       (small ? '' : '<div class="line-ctl"><div class="qty"><button type="button" data-lq="-1" aria-label="One less"' + (l.qty < 2 ? ' disabled' : '') + '>−</button><input value="' + l.qty + '" type="number" min="1" max="99" data-lqi aria-label="Quantity"><button type="button" data-lq="1" aria-label="One more">+</button></div><button type="button" class="link-btn" data-lx>Remove</button></div>') + '</li>';
   }
@@ -49,10 +50,11 @@
   function offer(it) { var p = byId[it.id], r = VS.partner(PRODUCTS, p); if (!r) return null; var b = r.same ? it : item(r.p, r.p.v ? r.p.v[0] : null), f = it.p + b.p, t = Math.round(f * (100 - r.off) / 100); return { items: [it, b], p: r.p, off: r.off, same: r.same, full: f, now: t, name: r.same ? '2 ' + ({ caps: 'sets of valve caps', keys: 'keychains', clips: 'sunglasses holders', ashtrays: 'ashtrays', fresh: 'air fresheners' })[p.c] : VS.CATS[p.c].one + ' + ' + VS.CATS[r.p.c].one.toLowerCase() }; }
   /* all deals for a product page */
   var TWO = { caps: '2 sets of valve caps', keys: '2 keychains', clips: '2 sunglasses holders', ashtrays: '2 ashtrays', fresh: '2 air fresheners' };
-  function offers(it) {
+  /* own: items the shopper picked, own[deal number][place in the deal] */
+  function offers(it, own) {
     var p = byId[it.id];
-    return VS.deals(PRODUCTS, p).map(function (d) {
-      var l = [it].concat(d.same ? [it] : d.ps.map(function (q) { return item(q, q.v ? q.v[0] : null); })), f = l.reduce(function (a, i) { return a + i.p; }, 0);
+    return VS.deals(PRODUCTS, p).map(function (d, n) {
+      var l = [it].concat(d.same ? [it] : d.ps.map(function (q) { return item(q, q.v ? q.v[0] : null); })).map(function (x, i) { return own && own[n] && own[n][i] || x; }), f = l.reduce(function (a, i) { return a + i.p; }, 0);
       return { items: l, off: d.off, full: f, now: Math.round(f * (100 - d.off) / 100), name: d.same ? TWO[p.c] : [p].concat(d.ps).map(function (q, i) { var o = VS.CATS[q.c].one; return i ? o.toLowerCase() : o; }).join(' + ') };
     });
   }
@@ -170,7 +172,7 @@
     $$('[data-acc-label]').forEach(function (e) { e.textContent = st.user ? 'My account' : 'Sign in'; });
     $('[data-mini-cart]').innerHTML = st.cart.length ? linesHtml() + upsell() + '<div class="cart-foot"><p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + VS.money(total()) + '</span></p><a class="btn" href="' + VS.url('checkout') + '">Check out</a><a class="btn ghost" href="' + VS.url('cart') + '">View cart</a></div>' : '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a> <a class="btn ghost" href="' + VS.url('sale') + '">See the sale</a></p>';
   });
-  window.APP = { offer: offer, offers: offers, upsell: upsell, $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
+  window.APP = { open: openSheet, close: closeSheet, offer: offer, offers: offers, upsell: upsell, $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
   load(); document.addEventListener('DOMContentLoaded', paint);
   window.addEventListener('pageshow', function (e) { if (e.persisted) { load(); paint(); } });
 })();
