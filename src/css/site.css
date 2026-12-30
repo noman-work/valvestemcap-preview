@@ -115,7 +115,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink);width:19px;height
 .set-box{background:var(--alu);border-radius:4px;padding:18px 20px;margin-bottom:26px}.set-box h2{font-size:20px;letter-spacing:0;margin-bottom:12px}
 .spec-h{font-size:20px;margin-bottom:8px;letter-spacing:0}
 .buybar{display:none}
-.upsell{display:grid;grid-template-columns:72px 1fr;gap:10px 14px;align-items:center;background:var(--alu);border-radius:4px;padding:14px;margin:16px 0}.upsell p{margin:0;font-size:16px;line-height:1.4}.upsell .btn{grid-column:1/-1}.upsell .line-pic{grid-row:auto;background:#fff}
 
 /* menu */
 .menu{padding:0 0 24px!important}.menu nav,.menu-deals{padding-inline:18px}
@@ -293,7 +292,7 @@ dialog.sheet.closing::backdrop{opacity:0}
 dialog.sheet{border:0;padding:20px 24px 28px;margin:0;height:100dvh;max-height:none;width:min(440px,100vw);max-width:100vw;background:#fff;color:var(--ink);overflow:auto}
 dialog.right{margin-left:auto}dialog::backdrop{background:rgba(16,20,24,.62)}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sheet-head h2{font-size:26px}
-.sheet .cart-foot{position:sticky;bottom:-28px;background:#fff;padding:16px 0 28px;margin-bottom:-28px}.cart-foot .btn{width:100%;margin-top:8px}
+.sheet .cart-foot{position:sticky;z-index:2;bottom:-28px;background:#fff;border-top:1px solid var(--line);padding:12px 24px 20px;margin:0 -24px -28px}.cart-foot .sum-row{margin:0;padding:0;border:0}.cart-ship{margin:0 0 10px;font-size:15px;color:var(--ink-2)}.cart-go{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cart-go .btn{width:100%;padding-inline:8px}
 .sheet-x{margin:0 0 8px -10px}
 .menu-list a{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;font-size:21px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}.menu-list span{font-size:15px;font-weight:400;color:var(--ink-2)}
 .menu-small{margin-top:18px}.menu-small a{display:block;padding:8px 0}
@@ -488,3 +487,9 @@ select,.field input,.brand-find input,.f-find,.search input,.opt-c>span:not(.vh)
 @media(max-width:560px){.head-row{--logo:min(46vw - 40px,150px)}.logo img{width:calc(var(--logo))}.head-row>a[aria-label="My account"],.head-row .cap-dot{display:none}
   .head-row .make-btn{padding:0 10px;min-width:0;max-width:calc(100% - 98px - var(--logo))}.head-row .make-btn>span{min-width:0}.head-row .make-btn strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .cart-sum .note{margin:12px 0 0}
+/* the deals inside the side cart: same box, smaller */
+#cart{width:min(480px,100vw)}#cart .set-box{padding:14px 12px;margin:16px 0 20px}#cart .set-box legend{font-size:19px;margin-bottom:10px}
+#cart .deals{gap:6px}#cart .deal,#cart .deal.one{grid-template-columns:20px 1fr auto;gap:2px 10px;padding:8px 10px}#cart .deal.one{grid-template-columns:1fr auto}
+#cart .deal input{grid-row:1/3}#cart .deal-txt{grid-column:2;grid-row:1;font-size:15px}#cart .deal-pics{grid-column:2;grid-row:2;min-width:0}#cart .deal-price{grid-column:3;grid-row:1/3}#cart .deal .line-pic{width:42px}
+#cart .deal.one .deal-txt,#cart .deal.one .deal-pics{grid-column:1}#cart .deal.one .deal-price{grid-column:2}
+.deal-go{padding:0 12px 12px}.set-box .deal-go .btn{margin:0}.deal-go .deal-note{margin:8px 0 0;font-size:14px;line-height:1.35}

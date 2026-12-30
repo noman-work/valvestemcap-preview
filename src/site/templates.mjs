@@ -28,7 +28,7 @@ const catUrl = k => u('product-category/' + VS.CATS[k].s);
 const partStrip = (l, t) => `<div class="wrap"><ul class="type-strip">${VS.RANGE.concat('badges', 'belt', 'stickers').map(c => { const q = l.filter(p => p.c === c); if (!q.length) return ''; const b = VS.pick(l, t, c) || q[0]; return `<li><a href="?type=${c}" data-type="${c}"><span class="slot-pic k-${b.k}"><img src="${VS.img(b.i)}" alt="" width="360" height="360"></span><span>${VS.CATS[c].nav}</span><span>${U(q).length}</span></a></li>`; }).join('')}</ul></div>`;
 export function layout(ctx, pg, body, root) {
   const nav = ['caps', 'keys', 'frames', 'bolts', 'clips', 'ashtrays', 'hangers', 'fresh', 'badges', 'belt', 'stickers'];
-  const js = ['data', 'core', 'app', ...(pg.js || [])];
+  const js = ['data', 'core', 'app', 'deals', ...(pg.js || [])];
   return `<!DOCTYPE html>
 <html lang="en-US" data-root="${root}" data-v="${X.imgVer}">
 <head>
@@ -99,6 +99,7 @@ ${body}
   <button type="button" class="btn ghost" data-make-clear hidden>Show all brands again</button>
   <div class="make-list" data-make-list></div>
 </dialog>
+${pickDeal()}
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 ${js.map(j => `<script src="${root}assets/js/${j}.js?v=${X.ver}"></script>`).join('\n')}
 </body>
@@ -261,7 +262,7 @@ function product(p) {
     ${mk ? `<p class="buy-links">More for <a href="${u('product-tag/' + mk)}">${e(mn)}</a></p>` : ''}
   </div>
 </div>
-${pickDeal()}
+
 <div class="buybar" data-buybar><p><span>${e(p.t)}</span><strong class="price" data-price>${VS.priceHtml(s)}</strong></p><button type="button" class="btn">${s.a ? 'Choose options' : 'Add to cart'}</button></div>
 ${set.length > 1 ? `<section class="match"><div class="wrap"><h2>Match it with the rest of the ${e(mn)} range</h2><ul>${set.map(x => `<li><a href="${u('product/' + x.s)}"><span class="slot-pic k-${x.k}"><img src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"></span><span>${VS.CATS[x.c].one}</span><span>${VS.money(x.p)}</span></a></li>`).join('')}</ul></div></section>` : ''}
 ${like.length ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;
@@ -298,12 +299,12 @@ export function pages(ctx) {
       add('product-tag/' + t, h, () => t === 'kia' ? doc('Kia accessories', `<p>There are no single Kia products in the shop right now. Tell us what you are looking for and we will check.</p><p><a class="btn" href="${u('contact-us')}">Ask about Kia</a></p>`) : listing({ h1: h, text: '', list: newest(l), scope: sc, trail: [['Shop', 'shop'], [h, '']] }), { js: ['shop'] });
     }
   }
-  for (const p of X.products) add('product/' + p.s, p.t, () => product(p), { js: ['deals', 'product'], cat: p.c, title: seoName(p), desc: (X.info[p.f].d || p.t) });
+  for (const p of X.products) add('product/' + p.s, p.t, () => product(p), { js: ['product'], cat: p.c, title: seoName(p), desc: (X.info[p.f].d || p.t) });
   for (const g of GONE.concat(X.gone)) out.push({ path: g, redirect: 'shop' });
   const sale = saleList();
   add('sale', 'Sale', () => listing({ h1: 'Sale: ' + sale.length + ' parts below their regular price', text: 'Sale items cannot be refunded, so check the brand before you order.', list: sale, scope: { sale: 1 }, trail: [['Sale', '']], extra: partStrip(sale, null) }), { js: ['shop'], desc: 'Car accessories below their regular price, with free shipping.' });
   add('christmas-car-accessories-deals', 'Christmas car accessories deals', () => listing({ h1: 'Christmas car accessories deals', text: 'Everything here is priced below its regular price. Sale items cannot be refunded.', list: newest(sale), scope: { sale: 1 }, trail: [['Christmas deals', '']] }), { js: ['shop'] });
-  add('cart', 'Cart', () => `<div class="wrap page">${crumbs([['Cart', '']])}<h1>Your cart</h1><div data-cart-page></div></div>${pickDeal()}`, { js: ['deals', 'cart'] });
+  add('cart', 'Cart', () => `<div class="wrap page">${crumbs([['Cart', '']])}<h1>Your cart</h1><div data-cart-page></div></div>`, { js: ['cart'] });
   add('checkout', 'Checkout', () => `<div class="wrap page">${crumbs([['Cart', 'cart'], ['Checkout', '']])}<h1>Checkout</h1><div class="co-grid" data-checkout><form novalidate>
     <fieldset><legend>Contact</legend>${fld('Email', 'email', { type: 'email', ac: 'email' })}${fld('Phone', 'phone', { type: 'tel', ac: 'tel', opt: 1 })}</fieldset>
     <fieldset><legend>Shipping address</legend><div class="two">${fld('First name', 'first', { ac: 'given-name' })}${fld('Last name', 'last', { ac: 'family-name' })}</div>
