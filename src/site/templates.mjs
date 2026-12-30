@@ -37,7 +37,7 @@ export function layout(ctx, pg, body, root) {
 <title>${e(pg.title)}${pg.path ? ' | Valve Stem Cap' : ''}</title>
 <meta name="description" content="${e(pg.desc || pg.title)}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="${root}assets/photos/icon.png?v=${X.imgVer}">
+<link rel="icon" type="image/svg+xml" href="${root}assets/photos/icon.svg?v=${X.imgVer}">
 <link rel="stylesheet" href="${root}assets/site.css?v=${X.ver}">
 </head>
 <body class="${pg.cls || ''}">
@@ -46,7 +46,7 @@ export function layout(ctx, pg, body, root) {
 <header class="site-head">
   <div class="wrap head-row">
     <button type="button" class="icon-btn menu-btn" data-open="menu" aria-label="Open menu">${ic.menu}</button>
-    <a class="logo" href="${u('')}"><img src="${root}assets/photos/logo.webp?v=${X.imgVer}" width="120" height="78" alt="Valve Stem Cap home"></a>
+    <a class="logo" href="${u('')}"><img src="${root}assets/photos/logo.svg?v=${X.imgVer}" width="204" height="46" alt="Valve Stem Cap home"></a>
     <form class="search" role="search" action="${u('shop')}" data-search>
       <label class="vh" for="q">Search products</label>
       <input id="q" name="s" type="search" autocomplete="off" placeholder="Try: Porsche keychain" aria-controls="sugg">
@@ -70,7 +70,7 @@ ${body}
 <footer class="site-foot">
   <div class="knurl" aria-hidden="true"></div>
   <div class="wrap foot-grid">
-    <div class="foot-lead"><p class="foot-name">Valve Stem Cap</p>
+    <div class="foot-lead"><p class="foot-name"><img src="${root}assets/photos/logo-white.svg?v=${X.imgVer}" width="222" height="50" alt="Valve Stem Cap" loading="lazy"></p>
       <p>Questions about an order or a part? Write to us and we reply within 24 hours on business days.</p>
       <p><a href="mailto:${MAIL}">${MAIL}</a><br><a href="tel:+12139240944">${PHONE}</a><br>${ADDR}</p></div>
     <div><h2>Shop</h2><ul>${nav.map(k => `<li><a href="${catUrl(k)}">${VS.CATS[k].n}</a></li>`).join('')}<li><a href="${u('sale')}">Sale</a></li></ul></div>
@@ -81,7 +81,7 @@ ${body}
 </footer>
 
 <dialog class="sheet left menu" id="menu" aria-label="Menu">
-  <div class="menu-head"><a href="${u('')}"><img src="${root}assets/photos/logo.webp?v=${X.imgVer}" width="92" height="60" alt="Valve Stem Cap home"></a><button type="button" class="icon-btn" data-close aria-label="Close menu">${ic.close}</button></div>
+  <div class="menu-head"><a href="${u('')}"><img src="${root}assets/photos/logo.svg?v=${X.imgVer}" width="160" height="36" alt="Valve Stem Cap home"></a><button type="button" class="icon-btn" data-close aria-label="Close menu">${ic.close}</button></div>
   <button type="button" class="make-btn menu-make" data-open="makes"><span class="cap-dot" aria-hidden="true"></span><span><span class="make-lab">Brand</span> <strong data-make-name>Brands</strong></span></button>
   <div class="menu-deals"><a class="is-sale" href="${u('sale')}"><strong>Sale</strong><span>${saleList().length} parts</span></a><a href="${u('shop')}"><strong>Shop all</strong><span>${U(items()).length} parts</span></a></div>
   <nav aria-label="Your account"><h2 class="vh">You</h2><ul class="menu-you"><li><a href="${u('my-account-2')}">${ic.user}<span data-acc-label>Sign in</span></a></li><li><a href="${u('order-tracking')}">${ic.box}<span>Track an order</span></a></li><li><a href="${u('wishlist')}">${ic.heart}<span>Wishlist</span></a></li></ul></nav>
@@ -216,6 +216,11 @@ function keyTable() {
 }
 
 /* ---------- product ---------- */
+// the panel to choose another design inside a deal (product page and cart)
+const pickDeal = () => `<dialog class="sheet right" id="pickdeal" aria-label="Choose a design"><div class="sheet-head"><h2>Choose a design</h2><button type="button" class="icon-btn" data-close aria-label="Close">${ic.close}</button></div>
+  <label class="field"><span>Brand</span><select data-pk-brand><option value="">All brands</option></select></label><ul class="pk-list" data-pk-list></ul><button type="button" class="btn ghost" data-pk-more hidden>Show more</button></dialog>`;
+// short name in the shop, full search words in the page title that Google reads
+const seoName = p => p.t.replace(/\bvalve caps\b/, 'tire valve caps').replace(/\bplate (bolts|frame)\b/, 'license plate $1').replace(/\bcarbon (keychain|metal)/, 'carbon fiber $1');
 function product(p) {
   const s = X.slim.find(x => x.id === p.id), cat = VS.CATS[p.c], inf = { ...X.info[p.f] };
   let facts = (inf.f || []).slice(), d = inf.d;
@@ -256,8 +261,7 @@ function product(p) {
     ${mk ? `<p class="buy-links">More for <a href="${u('product-tag/' + mk)}">${e(mn)}</a></p>` : ''}
   </div>
 </div>
-<dialog class="sheet right" id="pickdeal" aria-label="Choose a design"><div class="sheet-head"><h2>Choose a design</h2><button type="button" class="icon-btn" data-close aria-label="Close">${ic.close}</button></div>
-  <label class="field"><span>Brand</span><select data-pk-brand><option value="">All brands</option></select></label><ul class="pk-list" data-pk-list></ul><button type="button" class="btn ghost" data-pk-more hidden>Show more</button></dialog>
+${pickDeal()}
 <div class="buybar" data-buybar><p><span>${e(p.t)}</span><strong class="price" data-price>${VS.priceHtml(s)}</strong></p><button type="button" class="btn">${s.a ? 'Choose options' : 'Add to cart'}</button></div>
 ${set.length > 1 ? `<section class="match"><div class="wrap"><h2>Match it with the rest of the ${e(mn)} range</h2><ul>${set.map(x => `<li><a href="${u('product/' + x.s)}"><span class="slot-pic k-${x.k}"><img src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"></span><span>${VS.CATS[x.c].one}</span><span>${VS.money(x.p)}</span></a></li>`).join('')}</ul></div></section>` : ''}
 ${like.length ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;
@@ -294,12 +298,12 @@ export function pages(ctx) {
       add('product-tag/' + t, h, () => t === 'kia' ? doc('Kia accessories', `<p>There are no single Kia products in the shop right now. Tell us what you are looking for and we will check.</p><p><a class="btn" href="${u('contact-us')}">Ask about Kia</a></p>`) : listing({ h1: h, text: '', list: newest(l), scope: sc, trail: [['Shop', 'shop'], [h, '']] }), { js: ['shop'] });
     }
   }
-  for (const p of X.products) add('product/' + p.s, p.t, () => product(p), { js: ['product'], cat: p.c, desc: (X.info[p.f].d || p.t) });
+  for (const p of X.products) add('product/' + p.s, p.t, () => product(p), { js: ['deals', 'product'], cat: p.c, title: seoName(p), desc: (X.info[p.f].d || p.t) });
   for (const g of GONE.concat(X.gone)) out.push({ path: g, redirect: 'shop' });
   const sale = saleList();
   add('sale', 'Sale', () => listing({ h1: 'Sale: ' + sale.length + ' parts below their regular price', text: 'Sale items cannot be refunded, so check the brand before you order.', list: sale, scope: { sale: 1 }, trail: [['Sale', '']], extra: partStrip(sale, null) }), { js: ['shop'], desc: 'Car accessories below their regular price, with free shipping.' });
   add('christmas-car-accessories-deals', 'Christmas car accessories deals', () => listing({ h1: 'Christmas car accessories deals', text: 'Everything here is priced below its regular price. Sale items cannot be refunded.', list: newest(sale), scope: { sale: 1 }, trail: [['Christmas deals', '']] }), { js: ['shop'] });
-  add('cart', 'Cart', () => `<div class="wrap page">${crumbs([['Cart', '']])}<h1>Your cart</h1><div data-cart-page></div></div>`, { js: ['cart'] });
+  add('cart', 'Cart', () => `<div class="wrap page">${crumbs([['Cart', '']])}<h1>Your cart</h1><div data-cart-page></div></div>${pickDeal()}`, { js: ['deals', 'cart'] });
   add('checkout', 'Checkout', () => `<div class="wrap page">${crumbs([['Cart', 'cart'], ['Checkout', '']])}<h1>Checkout</h1><div class="co-grid" data-checkout><form novalidate>
     <fieldset><legend>Contact</legend>${fld('Email', 'email', { type: 'email', ac: 'email' })}${fld('Phone', 'phone', { type: 'tel', ac: 'tel', opt: 1 })}</fieldset>
     <fieldset><legend>Shipping address</legend><div class="two">${fld('First name', 'first', { ac: 'given-name' })}${fld('Last name', 'last', { ac: 'family-name' })}</div>

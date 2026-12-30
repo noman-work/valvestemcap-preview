@@ -28,7 +28,7 @@ fs.cpSync('src/img', OUT + '/assets/img', { recursive: true });
 fs.cpSync('src/fonts', OUT + '/assets/fonts', { recursive: true });
 fs.cpSync('src/photos', OUT + '/assets/photos', { recursive: true });
 fs.copyFileSync('src/css/site.css', OUT + '/assets/site.css');
-for (const f of ['core', 'app', 'home', 'shop', 'product', 'cart', 'account']) fs.copyFileSync(`src/js/${f}.js`, `${OUT}/assets/js/${f}.js`);
+for (const f of ['core', 'app', 'deals', 'home', 'shop', 'product', 'cart', 'account']) fs.copyFileSync(`src/js/${f}.js`, `${OUT}/assets/js/${f}.js`);
 fs.writeFileSync(OUT + '/assets/js/data.js', 'var PRODUCTS=' + JSON.stringify(slim) + ';\nvar MAKES=' + JSON.stringify(makes.map(m => ({ s: m.s, n: m.n, g: m.g, k: m.count }))) + ';\n');
 
 // version query strings (?v=...): made from the file contents, so they change only when a file changes

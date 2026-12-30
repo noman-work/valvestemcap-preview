@@ -32,3 +32,9 @@ Not built yet. Page addresses already match the live site, so nothing needs a re
 6. Policies after the owner confirms them.
 
 Theme header: use Abdullah Al Noman's author details from the global instructions.
+
+## Product names, cart deals and logo
+
+- **Names:** import `docs/new-product-names.csv` (matched by ID). Change only the name. Keep the slug, SKU and ID, so page addresses and the product feed IDs stay the same. The longer search words ("tire valve caps", "license plate bolts") go in the SEO title, see `seoName` in `src/site/templates.mjs`.
+- **Deals:** 1 box for the product page and the cart page (`src/js/deals.js`). On the cart page a deal swaps out items that are already in the cart, so nobody pays twice. The server must work out the discount again; never trust the price sent by the browser.
+- **Logo:** `src/photos/logo.svg`, `logo-white.svg` and `icon.svg`, drawn by `tools/build_logo.py`.

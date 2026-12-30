@@ -20,8 +20,9 @@
   function total() { return st.cart.reduce(function (a, l) { return a + unit(l) * l.qty; }, 0); }
   function count() { return st.cart.reduce(function (a, l) { return a + l.qty; }, 0); }
   function item(p, v) { return v ? { id: p.id, vt: v[0].map(function (x, i) { return p.c === 'frames' ? x.replace('1 Pcs', '1 frame').replace('2 Pcs', '2 frames') : p.a[i].n + ': ' + x.replace('1 pc', '1 piece').replace('2 pcs', '2 pieces'); }).join(', '), p: v[1], img: v[3], k: v[4] } : { id: p.id, vt: '', p: p.p, img: p.i, k: p.k }; }
+  function keyOf(items, off) { return items.map(function (i) { return i.id + '/' + i.vt; }).join('|') + (off || ''); }
   function add(items, qty, off, name) {
-    var key = items.map(function (i) { return i.id + '/' + i.vt; }).join('|') + (off || ''), l = st.cart.filter(function (x) { return x.key === key; })[0];
+    var key = keyOf(items, off), l = st.cart.filter(function (x) { return x.key === key; })[0];
     if (l) l.qty = Math.min(99, l.qty + qty); else st.cart.push({ key: key, items: items, qty: Math.min(99, qty), off: off || 0, name: name || '' });
     save(); openSheet('cart');
   }
@@ -136,7 +137,7 @@
     var w = q.toLowerCase().replace(/[^\p{L}\p{N}.\-+ ]/gu, ' ').split(/\s+/).filter(Boolean).map(function (x) { return x.replace(/(.{3,})s$/, '$1'); }); if (!w.length) return list || PRODUCTS;
     var alias = { mercede: 'mercedes', mercedes: 'mercedes', benz: 'mercedes', vw: 'volkswagen', chevy: 'chevrolet', harley: 'harley', aluminium: 'aluminum', tyre: 'tire', keyring: 'keychain', beemer: 'bmw' };
     return (list || PRODUCTS).filter(function (p) {
-      if (!p._q) p._q = (p.t + ' ' + VS.CATS[p.c].n + ' ' + VS.CATS[p.c].one + ' ' + VS.FIN[p.f] + ' ' + p.m.map(function (m) { return makeBy[m].n; }).join(' ') + ' ' + p.col.join(' ') + ' ' + p.sku + (p.c === 'caps' ? ' tire valve stem cap' : '') + (p.c === 'hangers' ? ' hook' : '')).toLowerCase();
+      if (!p._q) p._q = (p.t + ' ' + VS.CATS[p.c].n + ' ' + VS.CATS[p.c].one + ' ' + VS.FIN[p.f] + ' ' + p.m.map(function (m) { return makeBy[m].n; }).join(' ') + ' ' + p.col.join(' ') + ' ' + p.sku + (p.c === 'caps' ? ' tire valve stem cap' : '') + (p.c === 'hangers' ? ' hook' : '') + (p.c === 'fresh' ? ' magnetic' : '')).toLowerCase();
       return w.every(function (x) { return p._q.indexOf(alias[x] || x) > -1; });
     });
   }
@@ -172,7 +173,7 @@
     $$('[data-acc-label]').forEach(function (e) { e.textContent = st.user ? 'My account' : 'Sign in'; });
     $('[data-mini-cart]').innerHTML = st.cart.length ? linesHtml() + upsell() + '<div class="cart-foot"><p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + VS.money(total()) + '</span></p><a class="btn" href="' + VS.url('checkout') + '">Check out</a><a class="btn ghost" href="' + VS.url('cart') + '">View cart</a></div>' : '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a> <a class="btn ghost" href="' + VS.url('sale') + '">See the sale</a></p>';
   });
-  window.APP = { open: openSheet, close: closeSheet, offer: offer, offers: offers, upsell: upsell, $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
+  window.APP = { open: openSheet, close: closeSheet, offer: offer, offers: offers, upsell: upsell, $: $, $$: $$, st: function () { return st; }, on: on, save: save, add: add, key: keyOf, item: item, unit: unit, full: full, total: total, count: count, lines: linesHtml, line: lineHtml, byId: byId, makeBy: makeBy, setMake: setMake, search: search, toast: toast, check: check };
   load(); document.addEventListener('DOMContentLoaded', paint);
   window.addEventListener('pageshow', function (e) { if (e.persisted) { load(); paint(); } });
 })();
