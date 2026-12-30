@@ -2,14 +2,8 @@
 let VS, X;
 const e = s => VS.esc(s);
 const cnt = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-export const COMBOS = [
-  ['bundle-license-plate-frame-valve-caps', ['frames', 'caps'], 15], ['bundle-license-plate-frame-bolts', ['frames', 'bolts'], 15], ['bundle-license-plate-frame-keychain', ['frames', 'keys'], 15],
-  ['bundle-frame-valve-caps-keychain', ['frames', 'caps', 'keys'], 15], ['bundle-frame-valve-caps-bolts', ['frames', 'caps', 'bolts'], 15], ['bundle-frame-keychain-bolts', ['frames', 'keys', 'bolts'], 15],
-  ['bundle-valve-cap-keychain', ['caps', 'keys'], 10], ['bundle-2-tire-valve-cap-sets', ['caps', 'caps'], 10], ['bundle-2-keychain-sets', ['keys', 'keys'], 10],
-  ['bundle-2-sunglasses-holders', ['clips', 'clips'], 10], ['bundle-2-ashtrays', ['ashtrays', 'ashtrays'], 10], ['bundle-2-air-fresheners', ['fresh', 'fresh'], 10]];
-const TWO = { caps: '2 sets of valve caps', keys: '2 keychains', clips: '2 sunglasses holders', ashtrays: '2 ashtrays', fresh: '2 air fresheners' };
-const comboName = c => { if (c[0] === c[1]) return TWO[c[0]]; const s = c.map(k => VS.CATS[k].one.toLowerCase()).join(' + '); return s[0].toUpperCase() + s.slice(1); };
-const BUNDLE_IMG = { 'frames,caps': 22146, 'frames,bolts': 22130, 'frames,keys': 22162, 'frames,caps,keys': 22178, 'frames,caps,bolts': 22194, 'frames,keys,bolts': 22210, 'caps,keys': 22034, 'caps,caps': 22050, 'keys,keys': 22066, 'clips,clips': 22082, 'ashtrays,ashtrays': 22098, 'fresh,fresh': 22114 };
+// bundle pages of the live shop: the owner wants them gone, so old links go to the shop
+const GONE = ['bundle-deals', 'product/build-your-bundle', 'product-category/bundles', 'bundle-license-plate-frame-valve-caps', 'bundle-license-plate-frame-bolts', 'bundle-license-plate-frame-keychain', 'bundle-frame-valve-caps-keychain', 'bundle-frame-valve-caps-bolts', 'bundle-frame-keychain-bolts', 'bundle-valve-cap-keychain', 'bundle-2-tire-valve-cap-sets', 'bundle-2-keychain-sets', 'bundle-2-sunglasses-holders', 'bundle-2-ashtrays', 'bundle-2-air-fresheners'];
 const PHONE = '+1 213-924-0944', MAIL = 'support@valvestemcap.com', ADDR = '2475 Broadway, San Francisco, CA 94115, USA';
 const ic = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>',
@@ -27,7 +21,7 @@ const ic = {
 const byCat = k => X.slim.filter(p => p.c === k);
 const U = l => VS.uniq(l); // 1 per part: the same part in another color counts once
 const from = l => Math.min(...l.map(p => p.p));
-const items = () => X.slim.filter(p => p.c !== 'bundles');
+const items = () => X.slim;
 const u = (p, q) => VS.url(p, q);
 const catUrl = k => u('product-category/' + VS.CATS[k].s);
 
@@ -48,7 +42,7 @@ export function layout(ctx, pg, body, root) {
 </head>
 <body class="${pg.cls || ''}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="promo"><div class="wrap"><p><strong>Free shipping</strong> on every order</p><p><a href="${u('sale')}">${saleList().length} parts on sale</a></p><p class="hide-s"><a href="${u('bundle-deals')}">Save 15% on a matching set</a></p></div></div>
+<div class="promo"><div class="wrap"><p><strong>Free shipping</strong> on every order</p><p><a href="${u('sale')}">${saleList().length} parts on sale</a></p></div></div>
 <header class="site-head">
   <div class="wrap head-row">
     <button type="button" class="icon-btn menu-btn" data-open="menu" aria-label="Open menu">${ic.menu}</button>
@@ -66,7 +60,6 @@ export function layout(ctx, pg, body, root) {
   </div>
   <nav class="wrap main-nav" aria-label="Main">
     ${VS.RANGE.map(k => `<a href="${catUrl(k)}"${pg.cat === k ? ' aria-current="page"' : ''}>${VS.CATS[k].nav}</a>`).join('')}
-    <a href="${u('bundle-deals')}"${pg.path === 'bundle-deals' ? ' aria-current="page"' : ''}>Sets</a>
     <a class="nav-sale" href="${u('sale')}"${pg.path === 'sale' ? ' aria-current="page"' : ''}>Sale</a>
     <a href="${u('shop')}"${pg.path === 'shop' ? ' aria-current="page"' : ''}>Shop all</a>
   </nav>
@@ -80,7 +73,7 @@ ${body}
     <div class="foot-lead"><p class="foot-name">Valve Stem Cap</p>
       <p>Questions about an order or a part? Write to us and we reply within 24 hours on business days.</p>
       <p><a href="mailto:${MAIL}">${MAIL}</a><br><a href="tel:+12139240944">${PHONE}</a><br>${ADDR}</p></div>
-    <div><h2>Shop</h2><ul>${nav.map(k => `<li><a href="${catUrl(k)}">${VS.CATS[k].n}</a></li>`).join('')}<li><a href="${u('sale')}">Sale</a></li><li><a href="${u('bundle-deals')}">Sets</a></li></ul></div>
+    <div><h2>Shop</h2><ul>${nav.map(k => `<li><a href="${catUrl(k)}">${VS.CATS[k].n}</a></li>`).join('')}<li><a href="${u('sale')}">Sale</a></li></ul></div>
     <div><h2>Help</h2><ul><li><a href="${u('order-tracking')}">Track an order</a></li><li><a href="${u('faqs')}">Questions and answers</a></li><li><a href="${u('contact-us')}">Contact us</a></li><li><a href="${u('about-us')}">About us</a></li><li><a href="${u('blog')}">Blog</a></li><li><a href="${u('my-account-2')}">My account</a></li><li><a href="https://www.facebook.com/Cardopes-103289855275366" rel="noopener" target="_blank">Facebook</a></li></ul></div>
     <div><h2>Policies</h2><ul><li><a href="${u('shipping-policy')}">Shipping</a></li><li><a href="${u('return-and-refund-policy')}">Returns and refunds</a></li><li><a href="${u('refund-policy')}">Refund policy</a></li><li><a href="${u('billing-terms-conditions')}">Billing terms</a></li><li><a href="${u('terms-of-service-2')}">Terms of service</a></li><li><a href="${u('privacy-policy')}">Privacy</a></li></ul></div>
   </div>
@@ -90,7 +83,7 @@ ${body}
 <dialog class="sheet left menu" id="menu" aria-label="Menu">
   <div class="menu-head"><a href="${u('')}"><img src="${root}assets/photos/logo.webp?v=${X.imgVer}" width="92" height="60" alt="Valve Stem Cap home"></a><button type="button" class="icon-btn" data-close aria-label="Close menu">${ic.close}</button></div>
   <button type="button" class="make-btn menu-make" data-open="makes"><span class="cap-dot" aria-hidden="true"></span><span><span class="make-lab">Brand</span> <strong data-make-name>Brands</strong></span></button>
-  <div class="menu-deals"><a class="is-sale" href="${u('sale')}"><strong>Sale</strong><span>${saleList().length} parts</span></a><a href="${u('bundle-deals')}"><strong>Sets</strong><span>10 to 15% off</span></a></div>
+  <div class="menu-deals"><a class="is-sale" href="${u('sale')}"><strong>Sale</strong><span>${saleList().length} parts</span></a><a href="${u('shop')}"><strong>Shop all</strong><span>${U(items()).length} parts</span></a></div>
   <nav aria-label="Your account"><h2 class="vh">You</h2><ul class="menu-you"><li><a href="${u('my-account-2')}">${ic.user}<span data-acc-label>Sign in</span></a></li><li><a href="${u('order-tracking')}">${ic.box}<span>Track an order</span></a></li><li><a href="${u('wishlist')}">${ic.heart}<span>Wishlist</span></a></li></ul></nav>
   <nav aria-label="Parts"><h2>Shop by part</h2><ul class="menu-parts">${VS.RANGE.map(k => { const p = VS.pick(X.slim, DEF, k); return `<li><a href="${catUrl(k)}"${pg.cat === k ? ' aria-current="page"' : ''}><img class="k-${p.k}" src="${VS.img(p.i)}" alt="" width="64" height="64" loading="lazy"><strong>${VS.CATS[k].nav}</strong><span>from ${VS.money(from(byCat(k)))}</span></a></li>`; }).join('')}</ul>
   <ul class="menu-rows"><li><a href="${u('shop')}">Shop all parts</a></li>${['badges', 'belt', 'stickers'].map(k => `<li><a href="${catUrl(k)}">${VS.CATS[k].n}</a></li>`).join('')}</ul></nav>
@@ -169,21 +162,11 @@ function home() {
 
 <section class="wrap best" aria-labelledby="h-best">
   <div class="sec-head"><h2 id="h-best">Best sellers</h2><a href="${u('shop')}">Shop all ${U(all).length} parts</a></div>
-  <ul class="cards">${mixed(U(best)).slice(0, 8).map(p => VS.card(p)).join('')}</ul>
+  <ul class="cards">${mixed(U(best)).slice(0, 10).map(p => VS.card(p)).join('')}</ul>
 </section>
 
 <section class="wrap incar" aria-labelledby="h-incar"><h2 id="h-incar">See them up close</h2>
   <ul>${[['fresh', 'vent.webp', 'Air fresheners on the air vents'], ['clips', 'visor.webp', 'Sunglasses holder on the sun visor'], ['hangers', 'hanger.webp', 'Headrest hanger with a metal hook'], ['ashtrays', 'ashtray.webp', 'Brown LED ashtray on a glass table']].map(([c, f, t]) => `<li><a href="${catUrl(c)}"><img src="${pic(f)}" alt="${t}" width="800" height="800" loading="lazy"><span><strong>${VS.CATS[c].nav}</strong><span>from ${VS.money(from(byCat(c)))}</span></span></a></li>`).join('')}</ul>
-</section>
-
-<section class="mix" aria-labelledby="h-mix" data-mix>
-  <div class="wrap mix-grid">
-    <div class="mix-text"><h2 id="h-mix">Match the set, save 10 to 15%</h2>
-      <p>Tick the parts you want. Any set with a plate frame is 15% off. Valve caps with a keychain are 10% off.</p>
-      <fieldset class="mix-opts"><legend class="vh">Parts in the set</legend>${['caps', 'keys', 'frames', 'bolts'].map(k => `<label><input type="checkbox" value="${k}"${k === 'frames' || k === 'caps' ? ' checked' : ''}><span>${VS.CATS[k].one}</span></label>`).join('')}</fieldset>
-      <p><a href="${u('bundle-deals')}">See all 12 sets</a></p></div>
-    <div class="mix-out" data-mix-out></div>
-  </div>
 </section>
 
 <section class="wrap sale-sec" aria-labelledby="h-sale">
@@ -203,7 +186,7 @@ const CATTXT = {
   frames: 'Carbon fiber frames for US and Canadian license plates. Buy 1 for the back, or 2 for both ends.', bolts: 'Packs of plate bolts in black or silver. Most packs have 4 bolts and 3 sets of screws.',
   clips: 'Clips for the sun visor in plastic, metal or chrome alloy. They keep your sunglasses where you can reach them.', ashtrays: 'Lidded ashtrays with an LED light. They stand in the cup holder.',
   hangers: 'Hooks that hang from the headrest and hold bags and shopping. Choose 1 or 2 hooks, in black or grey.', fresh: 'Magnetic vent clips in 4 colors. Each comes with 3 scented refills.',
-  badges: 'Emblem sets for the hood, trunk, steering wheel and wheel centers.', belt: 'Soft pads for the shoulder part of the seat belt, sold in pairs.', stickers: 'Vinyl stickers for your car.', bundles: 'Ready-made sets at one price. Choose your make and add the set to your cart.'
+  badges: 'Emblem sets for the hood, trunk, steering wheel and wheel centers.', belt: 'Soft pads for the shoulder part of the seat belt, sold in pairs.', stickers: 'Vinyl stickers for your car.'
 };
 const HEADPIC = { caps: 'valve.webp', keys: 'keys-side.webp', frames: 'plates.webp', bolts: 'bolts.webp', clips: 'visor.webp', fresh: 'vent.webp', ashtrays: 'ashtray.webp', hangers: 'hanger.webp', belt: 'belt.webp', badges: 'emblem.webp' };
 function listing({ h1, text, list, scope, trail, extra = '', after = '', count }) {
@@ -241,20 +224,21 @@ function product(p) {
   if (p.f === 'chrome-leather' && facts[0][1].startsWith('About 5')) d = 'A leather strap with a chrome metal holder and key ring.';
   if (p.f === 'metal') facts = /^Zinc/.test(p.src) ? [['Size', '8.5 × 2.5 cm (about 3.3 × 1 in)'], ['Material', 'Zinc alloy']] : [['Size', '3 × 0.5 in'], ['Material', 'Metal alloy']];
   if (p.f === 'cover') { if (/Card/.test(p.src)) { d = 'A leather cover for a Tesla key card, with a metal ring.'; facts = [['Material', 'Leather'], ['Holds', 'A Tesla key card. The card is not included']]; } else { d = 'A cover that slips over your own Mercedes-Benz key fob. Choose the design on the back.'; facts = [['Material', 'ABS plastic and aluminum'], ['Included', 'The cover only, with no key inside'], ['Fit', p.fit]]; } }
-  if (p.c === 'bundles') { const c = COMBOS.find(c => BUNDLE_IMG[c[1].join()] === p.id); facts = [['In the set', c[1][0] === c[1][1] ? TWO[c[1][0]] : c[1].map(k => VS.CATS[k].one.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')]]; }
   if (p.fit && p.m.length && p.c !== 'keys' && p.f !== 'cover') facts = [['Design', p.fit], ...facts.filter(f => f[0] !== 'Design' || /engraved/i.test(f[1])).map(f => f[0] === 'Design' ? ['How it is made', f[1]] : f)];
-  const gal = p.img.length ? p.img : [p.card];
+  const ids = p.img.length ? p.img : [p.card], cut = s.k === 'c' && ids.includes(p.card);
+  const gal = ids.map((g, i) => [g, p.gk[i] || p.k]).filter(g => !cut || g[0] !== p.card); if (cut) { gal.unshift([p.card, 'c']); if (p.gk[ids.indexOf(p.card)] === 'x') gal.push([p.card, 'x']); }
+  const gsrc = g => VS.img(g[0], g[1] === 'c' ? 'm' : 1);
   const mk = p.m[0], mn = mk && X.makes.find(m => m.s === mk).n;
   const set = mk ? VS.RANGE.filter(c => c !== p.c).map(c => VS.pick(X.slim, mk, c)).filter(Boolean) : [];
-  const like = U(X.slim.filter(x => x.c === p.c && x.id !== p.id && !(s.g && x.g === s.g) && x.f === p.f).sort((a, b) => (b.m[0] === mk) - (a.m[0] === mk) || Math.abs(a.id - p.id) - Math.abs(b.id - p.id))).slice(0, 4);
+  const like = U(X.slim.filter(x => x.c === p.c && x.id !== p.id && !(s.g && x.g === s.g) && x.f === p.f).sort((a, b) => (b.m[0] === mk) - (a.m[0] === mk) || Math.abs(a.id - p.id) - Math.abs(b.id - p.id))).slice(0, 5);
   const opt = (a, i) => a.n === 'Color'
     ? `<fieldset class="opt"><legend>Color: <strong data-opt-name></strong></legend><div class="opt-row">${a.o.map(o => `<label class="opt-c" title="${e(o)}"><input type="radio" name="o${i}" value="${e(o)}"><span style="--c:${VS.swatchBg(o)}"></span><span class="vh">${e(o)}</span></label>`).join('')}</div></fieldset>`
     : a.n === 'Make' ? `<label class="field opt"><span>Brand</span><select data-opt="${i}"><option value="">Choose a brand</option>${a.o.map(o => `<option>${e(o)}</option>`).join('')}</select></label>`
       : `<fieldset class="opt"><legend>${e(a.n)}</legend><div class="opt-row">${a.o.map(o => `<label class="opt-t"><input type="radio" name="o${i}" value="${e(o)}"><span>${e(o.replace('1 Pcs', '1 frame').replace('2 Pcs', '2 frames').replace('1 pc', '1 piece').replace('2 pcs', '2 pieces'))}</span></label>`).join('')}</div></fieldset>`;
   return `<div class="wrap">${crumbs([[cat.n, 'product-category/' + cat.s], [p.t, '']])}</div>
 <div class="wrap pdp" data-pdp="${p.id}">
-  <div class="gal"><div class="gal-main k-${p.gk[0] || p.k}" data-gal-main><img src="${VS.img(gal[0], 1)}" alt="${e(p.t)}" width="600" height="600"></div>
-  ${gal.length > 1 ? `<div class="gal-thumbs">${gal.map((g, i) => `<button type="button" data-gal="${g}" data-k="${p.gk[i]}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}><img class="k-${p.gk[i]}" src="${VS.img(g)}" alt="" width="90" height="90" loading="lazy"></button>`).join('')}</div>` : ''}</div>
+  <div class="gal"><div class="gal-main k-${gal[0][1]}" data-gal-main><img src="${gsrc(gal[0])}" alt="${e(p.t)}" width="600" height="600"></div>
+  ${gal.length > 1 ? `<div class="gal-thumbs">${gal.map((g, i) => `<button type="button" data-gal="${g[0]}" data-k="${g[1]}" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'}><img class="k-${g[1]}" src="${g[1] === 'x' ? VS.img(g[0], 1) : VS.img(g[0])}" alt="" width="90" height="90" loading="lazy"></button>`).join('')}</div>` : ''}</div>
   <div class="buy">
     <h1>${e(p.t)}</h1>
     <p class="buy-price"><span class="price big" data-price>${VS.priceHtml(s)}</span><span class="saving" data-saving>${s.r > s.p && s.hi === s.p ? 'You save ' + VS.money(s.r - s.p) : ''}</span>${s.pop && s.pop <= 20 ? '<span class="best-tag">Best seller</span>' : ''}</p>
@@ -265,7 +249,7 @@ function product(p) {
       <button class="btn big grow">Add to cart</button><button type="button" class="btn big ghost wish-big" data-wish="${p.id}" aria-pressed="false" aria-label="Save to wishlist">${ic.heart}</button></div>
       <p class="form-err" role="alert" data-err></p></form>
     <ul class="ticks"><li>${tick}<span>In stock. Handled in 0 to 1 business days</span></li><li>${tick}<span><a href="${u('shipping-policy')}">Free shipping</a> with a tracking number</span></li><li>${tick}<span>${p.sale ? '<strong>Sale item: cannot be refunded.</strong> See the <a href="' + u('return-and-refund-policy') + '">return policy</a>' : '30 days to <a href="' + u('return-and-refund-policy') + '">return it</a> unused'}</span></li><li>${tick}<span>Pay by card or PayPal. No account needed</span></li></ul>
-    ${p.c === 'bundles' ? '' : '<div class="set-box" data-set></div>'}
+    <div class="set-box" data-set></div>
     <h2 class="spec-h">Details</h2>
     <dl class="spec">${facts.map(([a, b]) => `<div><dt>${e(a)}</dt><dd>${e(b)}</dd></div>`).join('')}<div><dt>SKU</dt><dd>${e(p.sku || '')}</dd></div></dl>
     <p class="buy-links">Not sure it fits? <a href="${u('contact-us')}">Ask us</a> with your make, model and year.</p>
@@ -274,7 +258,7 @@ function product(p) {
 </div>
 <div class="buybar" data-buybar><p><span>${e(p.t)}</span><strong class="price" data-price>${VS.priceHtml(s)}</strong></p><button type="button" class="btn">${s.a ? 'Choose options' : 'Add to cart'}</button></div>
 ${set.length > 1 ? `<section class="match"><div class="wrap"><h2>Match it with the rest of the ${e(mn)} range</h2><ul>${set.map(x => `<li><a href="${u('product/' + x.s)}"><span class="slot-pic k-${x.k}"><img src="${VS.img(x.i)}" alt="" width="360" height="360" loading="lazy"></span><span>${VS.CATS[x.c].one}</span><span>${VS.money(x.p)}</span></a></li>`).join('')}</ul></div></section>` : ''}
-${like.length && p.c !== 'bundles' ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;
+${like.length ? `<section class="wrap like"><h2>More designs like this</h2><ul class="cards">${like.map(x => VS.card(x)).join('')}</ul></section>` : ''}`;
 }
 
 /* ---------- plain pages ---------- */
@@ -282,19 +266,9 @@ const doc = (h1, html, side = '') => `<div class="wrap doc">${crumbs([[h1, '']])
 const polSide = cur => `<aside class="doc-side"><h2>Other policies</h2><ul>${[['shipping-policy', 'Shipping'], ['return-and-refund-policy', 'Returns and refunds'], ['refund-policy', 'Refund policy'], ['billing-terms-conditions', 'Billing terms'], ['terms-of-service-2', 'Terms of service'], ['privacy-policy', 'Privacy']].map(([s, t]) => `<li><a href="${u(s)}"${s === cur ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul><p>Need help? <a href="${u('contact-us')}">Contact us</a></p></aside>`;
 const fld = (l, n, o = {}) => `<label class="field ${o.cls || ''}"><span>${l}${o.opt ? ' (optional)' : ''}</span>${o.area ? `<textarea name="${n}" rows="6"${o.opt ? '' : ' required'}></textarea>` : `<input name="${n}" type="${o.type || 'text'}"${o.ac ? ` autocomplete="${o.ac}"` : ''}${o.opt ? '' : ' required'}>`}</label>`;
 
-const setFrom = c => { const seen = {}; return Math.round(c[1].reduce((t, k) => { const l = byCat(k).map(p => p.p).sort((a, b) => a - b); seen[k] = (seen[k] ?? -1) + 1; return t + l[seen[k]]; }, 0) * (100 - c[2]) / 100); };
-function bundleDeals() {
-  return `<div class="wrap list-head">${crumbs([['Bundles', '']])}<h1>Matching sets: 10 to 15% off</h1><p>Choose a set, then pick the exact item for each part. The discount shows in your cart.</p></div>
-  <div class="wrap bundles">${[15, 10].map(d => `<section><h2>${d}% off</h2><ul class="b-${d}">${COMBOS.filter(c => c[2] === d).map(c => `<li><a href="${u(c[0])}"><span class="slot-pic k-b"><img src="${VS.img('b' + BUNDLE_IMG[c[1].join()], d === 15)}" alt="" width="360" height="360" loading="lazy"></span><span>${comboName(c[1])}</span><span class="b-from">from ${VS.money(setFrom(c))}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`;
-}
-function bundlePage(c) {
-  return `<div class="wrap list-head">${crumbs([['Bundles', 'bundle-deals'], [comboName(c[1]), '']])}<h1>${comboName(c[1])}, ${c[2]}% off</h1><p>We picked matching items to start with. Change any of them.</p></div>
-  <div class="wrap builder" data-builder='${JSON.stringify({ name: comboName(c[1]), cats: c[1], off: c[2] })}'><ol class="b-slots" data-b-slots></ol><aside class="b-sum" data-b-sum></aside></div>
-  <div class="wrap b-other"><h2>Other sets</h2><p>${COMBOS.filter(x => x !== c).map(x => `<a href="${u(x[0])}">${comboName(x[1])}</a>`).join('')}</p></div>`;
-}
 const POSTS = [
   { s: 'choose-a-valve-cap-finish', t: 'How to choose a valve cap finish', img: 'valve.webp', d: 'Badge, engraving, chrome or color: what is different, and what each one costs.', body: () => { const c = f => byCat('caps').filter(p => p.f === f); return `<p>All our valve caps come in sets of 5. You use 4 and keep 1 as a spare. They screw onto standard tire valve stems without tools. What changes is the finish and how the design is put on the cap.</p><h2>Black with a badge</h2><p>A matte black aluminum cap with a color badge set in the top. Choose this one if you want the logo in its own colors. There are ${c('black-badge').length} designs, from ${VS.money(from(c('black-badge')))}.</p><h2>Black, engraved</h2><p>The same style of cap, with the design cut into the top by laser. The design is one color. There are ${c('black-engraved').length} designs, from ${VS.money(from(c('black-engraved')))}.</p><h2>Ringed, engraved</h2><p>A straight metal cap with bright rings around the body. Most are black. A few come in grey, red or blue. There are ${c('ringed').length} designs, from ${VS.money(from(c('ringed')))}.</p><h2>Silver and chrome</h2><p>Silver caps have a ribbed body. Chrome caps are smooth and have a rubber O-ring inside. Silver starts at ${VS.money(from(c('silver')))} and chrome at ${VS.money(from(c('chrome')))}.</p><p><a class="btn" href="${catUrl('caps')}">Shop tire valve caps</a></p>`; } },
-  { s: 'plate-frame-and-bolts', t: 'Plate frames and bolts: what is in the pack', img: 'plates.webp', d: 'What you get with a carbon fiber frame and with a pack of plate bolts.', body: () => `<p>A plate frame goes around the license plate. Plate bolts hold the plate on the car. They are sold separately, or together at 15% off.</p><h2>The frame</h2><p>Our frames are carbon fiber and have 4 mounting holes. They are made for US and Canadian plates. You can buy 1, or 2 if your car has a plate at both ends.</p><h2>The bolts</h2><p>Most packs have 4 bolts, in black or silver metal, with a badge on each head. The pack also has 3 sets of screws. Use the set that suits your car.</p><h2>Before you order</h2><p>Check the rules for plate frames where you live. Some places do not allow a frame to cover any part of the plate.</p><p><a class="btn" href="${u('bundle-license-plate-frame-bolts')}">Build a frame and bolts set</a></p>` }
+  { s: 'plate-frame-and-bolts', t: 'Plate frames and bolts: what is in the pack', img: 'plates.webp', d: 'What you get with a carbon fiber frame and with a pack of plate bolts.', body: () => `<p>A plate frame goes around the license plate. Plate bolts hold the plate on the car. They are sold separately, or together at 15% off.</p><h2>The frame</h2><p>Our frames are carbon fiber and have 4 mounting holes. They are made for US and Canadian plates. You can buy 1, or 2 if your car has a plate at both ends.</p><h2>The bolts</h2><p>Most packs have 4 bolts, in black or silver metal, with a badge on each head. The pack also has 3 sets of screws. Use the set that suits your car.</p><h2>Before you order</h2><p>Check the rules for plate frames where you live. Some places do not allow a frame to cover any part of the plate.</p><p><a class="btn" href="${catUrl('bolts')}">See the plate bolts</a></p>` }
 ];
 
 export function pages(ctx) {
@@ -315,13 +289,11 @@ export function pages(ctx) {
       const sc = t === 'new-arrival' ? { nw: 1 } : t === 'other-brands' ? { o: 1 } : t === 'car-brands' ? { cars: 1 } : t === 'mustang' ? { m: 'ford', q: 'mustang' } : t === 'misubishi' ? { m: 'mitsubishi' } : { m: t };
       const l = t === 'new-arrival' ? X.slim.filter(p => p.nw) : t === 'other-brands' ? X.slim.filter(p => p.o) : t === 'car-brands' ? items().filter(p => p.m.some(x => X.makes.find(m => m.s === x).g === 'car')) : t === 'mustang' ? X.slim.filter(p => /mustang/i.test(p.t)) : t === 'misubishi' ? X.slim.filter(p => p.m.includes('mitsubishi')) : full;
       const h = { 'new-arrival': 'New arrivals', 'other-brands': 'Flags, teams and characters', 'car-brands': 'Parts for car makes', kia: 'Kia accessories', misubishi: 'Mitsubishi accessories', mustang: 'Ford Mustang accessories' }[t] || X.tags[t];
-      add('product-tag/' + t, h, () => t === 'kia' ? doc('Kia accessories', `<p>There are no single Kia products in the shop right now. You can choose Kia in our ready-made bundles, or ask us about a part.</p><p><a class="btn" href="${catUrl('bundles')}">See the bundles</a> <a class="btn ghost" href="${u('contact-us')}">Ask about Kia</a></p>`) : listing({ h1: h, text: '', list: newest(l), scope: sc, trail: [['Shop', 'shop'], [h, '']] }), { js: ['shop'] });
+      add('product-tag/' + t, h, () => t === 'kia' ? doc('Kia accessories', `<p>There are no single Kia products in the shop right now. Tell us what you are looking for and we will check.</p><p><a class="btn" href="${u('contact-us')}">Ask about Kia</a></p>`) : listing({ h1: h, text: '', list: newest(l), scope: sc, trail: [['Shop', 'shop'], [h, '']] }), { js: ['shop'] });
     }
   }
   for (const p of X.products) add('product/' + p.s, p.t, () => product(p), { js: ['product'], cat: p.c, desc: (X.info[p.f].d || p.t) });
-  add('product/build-your-bundle', 'Build your bundle', bundleDeals);
-  add('bundle-deals', 'Bundles', bundleDeals);
-  for (const c of COMBOS) add(c[0], comboName(c[1]) + ' bundle', () => bundlePage(c), { js: ['bundle'] });
+  for (const g of GONE.concat(X.gone)) out.push({ path: g, redirect: 'shop' });
   const sale = saleList();
   add('sale', 'Sale', () => listing({ h1: 'Sale: ' + sale.length + ' parts below their regular price', text: 'Sale items cannot be refunded, so check the brand before you order.', list: sale, scope: { sale: 1 }, trail: [['Sale', '']], extra: partStrip(sale, null) }), { js: ['shop'], desc: 'Car accessories below their regular price, with free shipping.' });
   add('christmas-car-accessories-deals', 'Christmas car accessories deals', () => listing({ h1: 'Christmas car accessories deals', text: 'Everything here is priced below its regular price. Sale items cannot be refunded.', list: newest(sale), scope: { sale: 1 }, trail: [['Christmas deals', '']] }), { js: ['shop'] });
@@ -343,7 +315,7 @@ export function pages(ctx) {
   <div class="acc" data-member hidden><aside class="acc-side"><p class="acc-who"><span>Signed in as</span><strong data-user></strong></p><nav class="acc-nav" aria-label="My account"><ul>${ACC.map(([c, pp, n, i]) => `<li><a href="${u(pp)}"${c === k ? ' aria-current="page"' : ''}>${i}<span>${n}</span></a></li>`).join('')}<li><a href="${u('wishlist')}">${ic.heart}<span>Wishlist</span></a></li><li><button type="button" data-signout>${ic.out}<span>Sign out</span></button></li></ul></nav></aside><div class="acc-main" data-acc-main></div></div></div>`, { js: ['account'] });
   add('order-tracking', 'Track an order', () => `<div class="wrap page">${crumbs([['Track an order', '']])}<h1>Track an order</h1><div class="track"><form data-demo="Order tracking is not connected in this preview."><p>Enter the order ID from your receipt and the email you used at checkout.</p>${fld('Order ID', 'orderid')}${fld('Billing email', 'order_email', { type: 'email', ac: 'email' })}<button class="btn">Track order</button><p class="form-msg" role="status"></p></form><div class="prose"><h2>Tracking number not working?</h2><p>It usually takes 3 to 5 working days before a new tracking number shows an update. If you did not get a shipping email, <a href="${u('contact-us')}">contact us</a>.</p></div></div></div>`);
   add('contact-us', 'Contact us', () => `<div class="wrap page">${crumbs([['Contact us', '']])}<h1>Contact us</h1><div class="contact"><form data-demo="Thanks. The form is not connected in this preview, so nothing was sent.">${fld('Your name', 'name', { ac: 'name' })}${fld('Your email', 'email', { type: 'email', ac: 'email' })}${fld('Subject', 'subject')}${fld('Your message', 'message', { area: 1, opt: 1 })}<button class="btn big">Send message</button><p class="form-msg" role="status"></p></form><div class="contact-side"><h2>Email and phone</h2><p><a href="mailto:${MAIL}">${MAIL}</a><br><a href="tel:+12139240944">${PHONE}</a></p><p>Email is the quickest way. We usually reply within 24 hours on business days.</p><h2>Address</h2><p>${ADDR}</p><h2>Asking about fit?</h2><p>Tell us the make, model and year. For badges, measure the old one first.</p><img src="${pic('bolts.webp')}" width="750" height="800" alt="Porsche plate bolts with the 3 sets of screws that come in the pack" loading="lazy"></div></div></div>`);
-  add('about-us', 'About us', () => { const a = items(); return `<div class="wrap page about">${crumbs([['About us', '']])}<h1>We sell small parts that finish a car</h1><div class="about-top"><div class="prose"><p>Valve Stem Cap is an online shop for car accessories. We started with a love of cars and a simple idea: the small parts matter too.</p><p>Today the shop has ${U(a).length} designs. The biggest groups are tire valve caps (${U(byCat('caps')).length}) and keychains (${U(byCat('keys')).length}). We also sell carbon fiber plate frames, plate bolts, sunglasses holders, LED ashtrays, headrest hangers and air fresheners.</p><p>Most parts are made to match a make, so your caps, keychain and plate frame can go together. We want ordering to be quick: find your make, choose the parts, and we ship them free.</p><p><a class="btn" href="${u('shop')}">Shop all parts</a></p></div><img src="${pic('valve.webp')}" width="800" height="800" alt="Grey metal valve cap screwed onto a wheel"></div><h2>What we sell</h2><table class="about-t"><thead><tr><th scope="col">Part</th><th scope="col" class="num">Designs</th><th scope="col" class="num">From</th></tr></thead><tbody>${Object.keys(VS.CATS).filter(k => k !== 'bundles').map(k => `<tr><th scope="row"><a href="${catUrl(k)}">${VS.CATS[k].n}</a></th><td class="num">${U(byCat(k)).length}</td><td class="num">${VS.money(from(byCat(k)))}</td></tr>`).join('')}</tbody></table></div>`; });
+  add('about-us', 'About us', () => { const a = items(); return `<div class="wrap page about">${crumbs([['About us', '']])}<h1>We sell small parts that finish a car</h1><div class="about-top"><div class="prose"><p>Valve Stem Cap is an online shop for car accessories. We started with a love of cars and a simple idea: the small parts matter too.</p><p>Today the shop has ${U(a).length} designs. The biggest groups are tire valve caps (${U(byCat('caps')).length}) and keychains (${U(byCat('keys')).length}). We also sell carbon fiber plate frames, plate bolts, sunglasses holders, LED ashtrays, headrest hangers and air fresheners.</p><p>Most parts are made to match a make, so your caps, keychain and plate frame can go together. We want ordering to be quick: find your make, choose the parts, and we ship them free.</p><p><a class="btn" href="${u('shop')}">Shop all parts</a></p></div><img src="${pic('valve.webp')}" width="800" height="800" alt="Grey metal valve cap screwed onto a wheel"></div><h2>What we sell</h2><table class="about-t"><thead><tr><th scope="col">Part</th><th scope="col" class="num">Designs</th><th scope="col" class="num">From</th></tr></thead><tbody>${Object.keys(VS.CATS).map(k => `<tr><th scope="row"><a href="${catUrl(k)}">${VS.CATS[k].n}</a></th><td class="num">${U(byCat(k)).length}</td><td class="num">${VS.money(from(byCat(k)))}</td></tr>`).join('')}</tbody></table></div>`; });
   add('faqs', 'Questions and answers', () => doc('Questions and answers', [
     ['What currency are your prices in?', '<p>All prices are in US dollars.</p>'], ['Do you ship outside the US?', '<p>Yes. Shipping is free worldwide and there is no minimum order.</p>'],
     ['How long does delivery take?', '<table><tr><th scope="col">Going to</th><th scope="col">Working days</th></tr><tr><td>USA</td><td>8 to 12</td></tr><tr><td>Canada</td><td>15 to 18</td></tr><tr><td>Australia</td><td>7 to 12</td></tr><tr><td>Europe</td><td>12 to 15, depending on the country</td></tr><tr><td>Asia</td><td>3 to 5</td></tr></table><p>These times are estimates.</p>'],

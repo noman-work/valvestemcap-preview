@@ -1,7 +1,7 @@
 /* Cart, checkout, order received and wishlist pages. */
 (function () {
   var A = APP, $ = A.$, $$ = A.$$, M = VS.money;
-  function sums() { var f = A.st().cart.reduce(function (a, l) { return a + A.full(l) * l.qty; }, 0), t = A.total(); return '<p class="sum-row"><span>Items</span><span>' + M(f) + '</span></p>' + (f > t ? '<p class="sum-row"><span>Bundle discount</span><span>−' + M(f - t) + '</span></p>' : '') + '<p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + M(t) + '</span></p>'; }
+  function sums() { var f = A.st().cart.reduce(function (a, l) { return a + A.full(l) * l.qty; }, 0), t = A.total(); return '<p class="sum-row"><span>Items</span><span>' + M(f) + '</span></p>' + (f > t ? '<p class="sum-row"><span>Discount</span><span>−' + M(f - t) + '</span></p>' : '') + '<p class="sum-row"><span>Shipping</span><span>Free</span></p><p class="sum-row total"><span>Total</span><span>' + M(t) + '</span></p>'; }
   var empty = '<p>Your cart is empty.</p><p><a class="btn" href="' + VS.url('shop') + '">Shop all parts</a></p>', cp = $('[data-cart-page]'), co = $('[data-checkout]'), rc = $('[data-received]'), wp = $('[data-wish-page]');
   if (cp) A.on(function (st) { cp.innerHTML = st.cart.length ? '<div class="cart-grid"><div>' + A.lines() + A.upsell() + '</div><div class="cart-sum">' + sums() + '<a class="btn big" href="' + VS.url('checkout') + '">Check out</a><p class="note">You can order without an account. Pay by card or PayPal.</p></div></div>' : empty; });
   if (co) {

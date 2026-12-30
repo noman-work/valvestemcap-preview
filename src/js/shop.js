@@ -5,7 +5,7 @@
   var F = { type: [], make: [], color: [], finish: [], price: [], sale: [] }, sort = '', q = scope.q || qs.get('s') || '';
   Object.keys(F).forEach(function (k) { if (qs.get(k)) F[k] = qs.get(k).split(','); }); if (qs.get('sort')) sort = qs.get('sort');
   var base = A.search(q).filter(function (p) {
-    if (scope.c ? p.c !== scope.c : p.c === 'bundles' && !scope.m) return false;
+    if (scope.c && p.c !== scope.c) return false;
     if (scope.m && p.m.indexOf(scope.m) < 0) return false;
     if (scope.nw && !p.nw || scope.o && !p.o || scope.sale && !(p.sale && p.r > p.p)) return false;
     if (scope.cars && !p.m.some(function (m) { return A.makeBy[m].g === 'car'; })) return false;

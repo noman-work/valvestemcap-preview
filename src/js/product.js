@@ -2,13 +2,13 @@
 (function () {
   var A = APP, $ = A.$, $$ = A.$$, box = $('[data-pdp]'); if (!box) return;
   var p = A.byId[+box.dataset.pdp], main = $('[data-gal-main]'), f = $('[data-buy]'), sel = (p.a || []).map(function () { return ''; });
-  function photo(id, k) { $('img', main).src = VS.img(id, 1); main.className = 'gal-main k-' + k; $$('[data-gal]').forEach(function (b) { b.toggleAttribute('aria-current', b.dataset.gal === String(id)); }); }
+  function photo(id, k) { $('img', main).src = VS.img(id, k === 'c' ? 'm' : 1); main.className = 'gal-main k-' + k; $$('[data-gal]').forEach(function (b) { b.toggleAttribute('aria-current', b.dataset.gal === String(id) && b.dataset.k === k); }); }
   $$('[data-gal]').forEach(function (b) { b.addEventListener('click', function () { photo(b.dataset.gal, b.dataset.k); }); });
   function found() { return (p.v || []).filter(function (v) { return sel.every(function (s, i) { return !s || v[0][i] === s; }); }); }
   function done() { return sel.every(Boolean); }
   function upd(swap) {
     var l = found(), n = $('[data-opt-name]'), ci = (p.a || []).findIndex(function (a) { return a.n === 'Color'; }); if (n) n.textContent = sel[ci] || '';
-    if (l.length) { var lo = Math.min.apply(0, l.map(function (v) { return v[1]; })), hi = Math.max.apply(0, l.map(function (v) { return v[1]; })); var h = VS.priceHtml({ p: lo, hi: hi, r: lo === hi ? l[0][2] : lo }); $$('[data-price]').forEach(function (e) { e.innerHTML = h; }); var sv = $('[data-saving]'), d = lo === hi ? l[0][2] - lo : 0; if (sv) sv.textContent = d > 0 ? 'You save ' + VS.money(d) : ''; if (swap && p.c !== 'bundles') photo(l[0][3], l[0][4]); }
+    if (l.length) { var lo = Math.min.apply(0, l.map(function (v) { return v[1]; })), hi = Math.max.apply(0, l.map(function (v) { return v[1]; })); var h = VS.priceHtml({ p: lo, hi: hi, r: lo === hi ? l[0][2] : lo }); $$('[data-price]').forEach(function (e) { e.innerHTML = h; }); var sv = $('[data-saving]'), d = lo === hi ? l[0][2] - lo : 0; if (sv) sv.textContent = d > 0 ? 'You save ' + VS.money(d) : ''; if (swap) photo(l[0][3], l[0][4]); }
     $('[data-err]').textContent = ''; set();
   }
   function cur() { return A.item(p, p.a ? found()[0] : null); }

@@ -11,8 +11,8 @@ Not built yet. Page addresses already match the live site, so nothing needs a re
 | `product()` | `woocommerce/single-product/*` |
 | `src/js/cart.js` | WooCommerce cart, checkout and wishlist templates (style only) |
 | `src/js/account.js` | `woocommerce/myaccount/*` (same endpoints) |
-| `VS.partner()` in `src/js/core.js` | Matching-set offer on the product page and in the cart. Must use the bundle plugin's discount |
-| `src/js/bundle.js` | The bundle plugin already on the site. Keep its rules, restyle it |
+| `VS.partner()` in `src/js/core.js` | "Buy 2" and matching-frame offer on the product page and in the cart. Needs a discount rule in WooCommerce, applied on the server |
+| `GONE` in `src/site/templates.mjs` | Bundle pages are dropped. Send their old addresses to the shop with 301 redirects |
 | `src/css/site.css` | Theme stylesheet |
 
 ## Data to set up
@@ -28,7 +28,7 @@ Not built yet. Page addresses already match the live site, so nothing needs a re
 2. Theme shell, tokens, header, footer.
 3. Shop, category, make and product templates.
 4. Home page with the make and part picker.
-5. Cart, checkout, account, bundles. Test real payments in test mode.
+5. Cart, checkout, account, "Buy 2" offer. Test real payments in test mode.
 6. Policies after the owner confirms them.
 
 Theme header: use Abdullah Al Noman's author details from the global instructions.

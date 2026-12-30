@@ -9,7 +9,7 @@ The same part in another color is 1 card with a color choice, even where the sho
 - Every screen has 1 clear next step in red.
 - Show price, what is in the pack and free shipping close to the button.
 - "Best seller" comes only from the shop's own sales order (`src/data/popular.json`). Savings come only from live prices.
-- Offer 1 matching set, never more, on the product page and in the cart. Discounts are the shop's own bundle rules.
+- No bundle pages: the owner asked to drop them. Instead every product page and the cart show 1 offer ("Buy 2 and pay 10% less", or the matching frame at 15% off).
 - No countdowns, fake stock warnings or fake reviews.
 
 ## Color
@@ -29,7 +29,7 @@ Archivo, one file, stored in the project. Headings are wide and bold to go with 
 Buttons 5 px corners, fields 3 px, photo tiles 4 px, search and make button round. No shadows. The ridged edge of a valve cap appears on the make button and on top of the footer only.
 
 ## Photos
-Made from the shop's full-size originals (`tools/fetch_originals.py`, then `cutout.swift`, then `build_images.py`). Tiles are `#F2F4F5`, the product fills them, and nothing sits on top except the heart.
+Made from the shop's full-size originals (`tools/fetch_originals.py`, then `cutout.swift`, then `build_images.py`). Tiles are white with a thin line, 5 in a row on the home page and 4 in lists, and nothing sits on top except the heart.
 - `k-b`: white background, blended into the tile.
 - `k-c`: cut out, with a soft shadow.
 - `k-x`: full photo.
